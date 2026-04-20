@@ -204,7 +204,7 @@ export default function Landing({ onSelect }) {
             fontFamily: "'DM Mono', monospace",
           }}
         >
-          10 Verticals &nbsp;·&nbsp; 500+ Use Cases &nbsp;·&nbsp; 3 AI Paradigms
+          10 Verticals &nbsp;·&nbsp; 501 Use Cases &nbsp;·&nbsp; 3 AI Paradigms
         </span>
       </motion.div>
     </motion.div>

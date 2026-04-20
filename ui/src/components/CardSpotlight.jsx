@@ -71,35 +71,20 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
           </h3>
         </div>
 
-        {/* Subtitle */}
-        <p
-          style={{
-            fontSize: "10px",
-            color: "rgba(255,255,255,0.3)",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            fontFamily: "'DM Mono', monospace",
-            marginBottom: "14px",
-          }}
-        >
-          {report.subtitle}
-        </p>
-
         {/* Description */}
         <p
-          className="flex-grow"
           style={{
             fontSize: "12px",
             color: "rgba(255,255,255,0.35)",
             lineHeight: 1.7,
             fontWeight: 300,
-            marginBottom: "20px",
+            marginBottom: "14px",
           }}
         >
           {report.description}
         </p>
 
-        {/* Stats — matching cstat styling */}
+        {/* Stats */}
         <div
           className="flex gap-0"
           style={{
