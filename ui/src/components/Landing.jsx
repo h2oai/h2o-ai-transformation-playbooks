@@ -138,7 +138,7 @@ export default function Landing({ onSelect }) {
 
         {/* Cards Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0 overflow-y-auto max-h-[60vh]"
           style={{ borderTop: "1px solid rgba(255,208,0,0.22)" }}
           variants={container}
           initial="hidden"
@@ -191,7 +191,7 @@ export default function Landing({ onSelect }) {
             fontFamily: "'DM Mono', monospace",
           }}
         >
-          5 Verticals &nbsp;·&nbsp; 250+ Use Cases &nbsp;·&nbsp; 3 AI Paradigms
+          10 Verticals &nbsp;·&nbsp; 500+ Use Cases &nbsp;·&nbsp; 3 AI Paradigms
         </span>
       </motion.div>
     </motion.div>

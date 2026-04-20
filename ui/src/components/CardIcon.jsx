@@ -44,6 +44,42 @@ export default function CardIcon({ name, color }) {
           <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
         </svg>
       );
+    case "audit":
+      return (
+        <svg {...props}>
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 14l2 2 4-4" />
+        </svg>
+      );
+    case "insurance":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M12 8v4M12 16h.01" />
+        </svg>
+      );
+    case "risk":
+      return (
+        <svg {...props}>
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          <path d="M12 9v4M12 17h.01" />
+        </svg>
+      );
+    case "treasury":
+      return (
+        <svg {...props}>
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+        </svg>
+      );
+    case "wealth":
+      return (
+        <svg {...props}>
+          <path d="M2 20h20M5 20V8l7-4 7 4v12" />
+          <path d="M9 20v-4h6v4M9 12h.01M15 12h.01" />
+        </svg>
+      );
     default:
       return null;
   }
