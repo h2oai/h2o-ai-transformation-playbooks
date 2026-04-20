@@ -1,0 +1,92 @@
+export const reports = [
+  {
+    id: "retail-banking",
+    title: "Retail Banking",
+    subtitle: "Digital Lending · Wealth Advisory · Fraud Prevention",
+    description:
+      "AI transformation across customer acquisition, digital lending, deposits, wealth management, and fraud prevention.",
+    stats: [
+      { value: "52+", label: "Use Cases" },
+      { value: "8", label: "Domains" },
+      { value: "35–60%", label: "Efficiency Gains" },
+    ],
+    icon: "retail",
+    accent: "#3B82F6",
+    accentRgb: "59, 130, 246",
+    htmlFile: "/reports/AI_for_RetailBanking.html",
+    pdfFile: "/reports/AI_for_RetailBanking_Report_A4.pdf",
+    headline: "Hyper-personalisation era",
+  },
+  {
+    id: "business-banking",
+    title: "Business Banking",
+    subtitle: "Commercial Lending · Cash Management · Supply Chain",
+    description:
+      "AI-powered commercial lending, cash management, supply chain finance, and receivables automation.",
+    stats: [
+      { value: "52+", label: "Use Cases" },
+      { value: "8", label: "Domains" },
+      { value: "35–60%", label: "Efficiency Gains" },
+    ],
+    icon: "business",
+    accent: "#FFD000",
+    accentRgb: "255, 208, 0",
+    htmlFile: "/reports/AI_for_BusinessBanking.html",
+    pdfFile: "/reports/AI_for_BusinessBanking_Report_A4.pdf",
+    headline: "Intelligence-led growth",
+  },
+  {
+    id: "institutional-banking",
+    title: "Institutional Banking & Markets",
+    subtitle: "Global Markets · Prime Brokerage · Structured Finance",
+    description:
+      "AI across global markets trading, prime brokerage, custody services, and structured finance.",
+    stats: [
+      { value: "50+", label: "Use Cases" },
+      { value: "8", label: "Domains" },
+      { value: "40–65%", label: "Efficiency Gains" },
+    ],
+    icon: "institutional",
+    accent: "#A855F7",
+    accentRgb: "165, 85, 247",
+    htmlFile: "/reports/AI_for_InstitutionalBanking.html",
+    pdfFile: "/reports/AI_for_InstitutionalBanking_Report_A4.pdf",
+    headline: "Intelligence revolution",
+  },
+  {
+    id: "cyber-fraud",
+    title: "Cyber & Fraud",
+    subtitle: "Threat Detection · Identity Protection · Incident Response",
+    description:
+      "Real-time transaction monitoring, identity protection, threat intelligence, and autonomous incident response.",
+    stats: [
+      { value: "50+", label: "Use Cases" },
+      { value: "8", label: "Domains" },
+      { value: "60–80%", label: "Detection Boost" },
+    ],
+    icon: "cyber",
+    accent: "#EF4444",
+    accentRgb: "239, 68, 68",
+    htmlFile: "/reports/AI_for_CyberFraud.html",
+    pdfFile: "/reports/AI_for_CyberFraud_Report_A4.pdf",
+    headline: "Autonomous defence era",
+  },
+  {
+    id: "fincrime",
+    title: "Financial Crime",
+    subtitle: "AML · Sanctions Screening · Fraud Ring Detection",
+    description:
+      "Anti-money laundering, sanctions screening, beneficial ownership analysis, and regulatory reporting.",
+    stats: [
+      { value: "50+", label: "Use Cases" },
+      { value: "8", label: "Domains" },
+      { value: "50–75%", label: "Alert Reduction" },
+    ],
+    icon: "fincrime",
+    accent: "#10B981",
+    accentRgb: "16, 185, 129",
+    htmlFile: "/reports/AI_for_FinCrime.html",
+    pdfFile: "/reports/AI_for_FinCrime_Report_A4.pdf",
+    headline: "Intelligence inflection",
+  },
+];
