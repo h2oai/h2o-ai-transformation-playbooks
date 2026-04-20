@@ -3,14 +3,14 @@ import { motion } from "framer-motion";
 export default function ReportViewer({ report, onBack }) {
   return (
     <motion.div
-      className="w-full h-full flex flex-col"
-      style={{ background: "#111111" }}
+      className="w-full flex flex-col"
+      style={{ background: "#111111", height: "100vh" }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
-      {/* Top bar — matching sticky-nav style but dark */}
+      {/* Top bar */}
       <div
         className="flex items-center gap-4 shrink-0"
         style={{

@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import CardIcon from "./CardIcon";
 
-export default function CardSpotlight({ report, onClick }) {
+export default function CardSpotlight({ report, onClick, alwaysActive }) {
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
 
@@ -25,11 +25,13 @@ export default function CardSpotlight({ report, onClick }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={onClick}
-      className="group relative cursor-pointer overflow-hidden flex flex-col"
+      className="group relative cursor-pointer overflow-hidden flex flex-col h-full"
       style={{
         padding: "32px 28px",
-        background: hovered ? "rgba(255,208,0,0.03)" : "transparent",
-        transition: "background 0.3s",
+        background: (hovered || alwaysActive) ? "rgba(255,208,0,0.03)" : "transparent",
+        transform: hovered ? "scale(1.03)" : "scale(1)",
+        transition: "background 0.3s, transform 0.3s ease",
+        zIndex: hovered ? 10 : 1,
       }}
     >
       {/* Spotlight gradient following mouse */}
@@ -45,10 +47,10 @@ export default function CardSpotlight({ report, onClick }) {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
-        {/* Domain number */}
-        <div className="flex items-center gap-3 mb-4">
+        {/* Icon + Title */}
+        <div className="flex items-center gap-3 mb-2">
           <div
-            className="w-[40px] h-[40px] rounded-[5px] flex items-center justify-center"
+            className="w-[34px] h-[34px] rounded-[5px] flex items-center justify-center shrink-0"
             style={{
               border: "1px solid rgba(255,208,0,0.25)",
               background: "rgba(255,208,0,0.05)",
@@ -56,21 +58,18 @@ export default function CardSpotlight({ report, onClick }) {
           >
             <CardIcon name={report.icon} color="#FFD000" />
           </div>
+          <h3
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontSize: "16px",
+              fontWeight: 500,
+              color: "#ffffff",
+              lineHeight: 1.3,
+            }}
+          >
+            {report.title}
+          </h3>
         </div>
-
-        {/* Title */}
-        <h3
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontSize: "18px",
-            fontWeight: 500,
-            color: "#ffffff",
-            lineHeight: 1.2,
-            marginBottom: "6px",
-          }}
-        >
-          {report.title}
-        </h3>
 
         {/* Subtitle */}
         <p
@@ -148,7 +147,7 @@ export default function CardSpotlight({ report, onClick }) {
 
         {/* View report link */}
         <div
-          className="flex items-center gap-2 mt-4 opacity-0 group-hover:opacity-100"
+          className={`flex items-center gap-2 mt-4 ${(alwaysActive || hovered) ? "opacity-100" : "opacity-0"}`}
           style={{
             transition: "opacity 0.3s",
             fontSize: "10px",

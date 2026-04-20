@@ -22,7 +22,7 @@ const item = {
 export default function Landing({ onSelect }) {
   return (
     <motion.div
-      className="w-full h-full flex flex-col relative overflow-hidden"
+      className="w-full min-h-full flex flex-col relative"
       style={{ background: "#111111" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -67,7 +67,7 @@ export default function Landing({ onSelect }) {
       </motion.div>
 
       {/* Main content area */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center overflow-hidden" style={{ padding: "40px 72px" }}>
+      <div className="relative z-10 flex flex-col" style={{ padding: "40px 72px" }}>
         {/* Eyebrow — matches cover-eyebrow */}
         <motion.div
           className="flex items-center gap-[14px] mb-8"
@@ -129,24 +129,46 @@ export default function Landing({ onSelect }) {
 
         {/* Cards Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0 overflow-y-auto max-h-[60vh]"
-          style={{ borderTop: "1px solid rgba(255,208,0,0.22)" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0"
+          style={{
+            borderTop: "1px solid rgba(255,208,0,0.22)",
+            borderBottom: "1px solid rgba(255,208,0,0.22)",
+          }}
           variants={container}
           initial="hidden"
           animate="show"
         >
-          {reports.map((report, i) => (
+          {reports.slice(0, 5).map((report, i) => (
             <motion.div
               key={report.id}
               variants={item}
               style={{
-                borderRight:
-                  i < reports.length - 1
-                    ? "1px solid rgba(255,208,0,0.12)"
-                    : "none",
+                borderRight: i < 4 ? "1px solid rgba(255,208,0,0.12)" : "none",
               }}
             >
-              <CardSpotlight report={report} onClick={() => onSelect(report)} />
+              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={i % 2 === 0} />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0"
+          style={{
+            background: "rgba(255,255,255,0.02)",
+          }}
+          variants={container}
+          initial="hidden"
+          animate="show"
+        >
+          {reports.slice(5, 10).map((report, i) => (
+            <motion.div
+              key={report.id}
+              variants={item}
+              style={{
+                borderRight: i < 4 ? "1px solid rgba(255,208,0,0.12)" : "none",
+              }}
+            >
+              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={(i + 5) % 2 === 0} />
             </motion.div>
           ))}
         </motion.div>
