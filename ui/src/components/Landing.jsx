@@ -22,7 +22,7 @@ const item = {
 export default function Landing({ onSelect }) {
   return (
     <motion.div
-      className="w-full min-h-full flex flex-col relative"
+      className="w-full min-h-screen flex flex-col relative"
       style={{ background: "#111111" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -67,7 +67,7 @@ export default function Landing({ onSelect }) {
       </motion.div>
 
       {/* Main content area */}
-      <div className="relative z-10 flex flex-col" style={{ padding: "40px 72px" }}>
+      <div className="relative z-10 flex-1 flex flex-col justify-center" style={{ padding: "40px 72px" }}>
         {/* Eyebrow — matches cover-eyebrow */}
         <motion.div
           className="flex items-center gap-[14px] mb-8"
@@ -106,7 +106,7 @@ export default function Landing({ onSelect }) {
         >
           AI Transformation
           <br />
-          <span style={{ fontStyle: "italic", color: "#FFE040" }}>Executive Briefings</span>
+          <span style={{ fontStyle: "italic", color: "#FFE040" }}>For Banking</span>
         </motion.h1>
 
         {/* Subtitle — matches cover-sub */}

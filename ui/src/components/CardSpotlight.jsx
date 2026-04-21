@@ -18,6 +18,12 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
     mouseY.set(e.clientY - rect.top);
   }
 
+  const bg = hovered
+    ? "rgba(255,208,0,0.07)"
+    : alwaysActive
+      ? "rgba(255,208,0,0.03)"
+      : "transparent";
+
   return (
     <div
       ref={ref}
@@ -28,19 +34,20 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
       className="group relative cursor-pointer overflow-hidden flex flex-col h-full"
       style={{
         padding: "32px 28px",
-        background: (hovered || alwaysActive) ? "rgba(255,208,0,0.03)" : "transparent",
+        background: bg,
         transform: hovered ? "scale(1.03)" : "scale(1)",
         transition: "background 0.3s, transform 0.3s ease",
         zIndex: hovered ? 10 : 1,
       }}
     >
-      {/* Spotlight gradient following mouse */}
+      {/* Spotlight gradient following mouse — only on actual hover */}
       <motion.div
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0"
         style={{
+          opacity: hovered ? 1 : 0,
           transition: "opacity 0.5s",
           background: hovered
-            ? `radial-gradient(300px circle at ${springX.get()}px ${springY.get()}px, rgba(255,208,0,0.08), transparent 60%)`
+            ? `radial-gradient(300px circle at ${springX.get()}px ${springY.get()}px, rgba(255,208,0,0.10), transparent 60%)`
             : "none",
         }}
       />
@@ -73,6 +80,7 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
 
         {/* Description */}
         <p
+          className="flex-grow"
           style={{
             fontSize: "12px",
             color: "rgba(255,255,255,0.35)",
@@ -84,69 +92,32 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
           {report.description}
         </p>
 
-        {/* Stats */}
+        {/* View report link — always visible */}
         <div
-          className="flex gap-0"
+          className="flex items-center gap-2 mt-auto"
           style={{
-            borderTop: "1px solid rgba(255,208,0,0.15)",
-            paddingTop: "16px",
-          }}
-        >
-          {report.stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              style={{
-                paddingRight: i < report.stats.length - 1 ? "16px" : 0,
-                marginRight: i < report.stats.length - 1 ? "16px" : 0,
-                borderRight:
-                  i < report.stats.length - 1
-                    ? "1px solid rgba(255,208,0,0.15)"
-                    : "none",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  color: "#FFD000",
-                  lineHeight: 1,
-                  marginBottom: "4px",
-                }}
-              >
-                {stat.value}
-              </div>
-              <div
-                style={{
-                  fontSize: "8px",
-                  color: "rgba(255,255,255,0.3)",
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* View report link */}
-        <div
-          className={`flex items-center gap-2 mt-4 ${(alwaysActive || hovered) ? "opacity-100" : "opacity-0"}`}
-          style={{
-            transition: "opacity 0.3s",
             fontSize: "10px",
-            color: "#FFD000",
+            color: hovered ? "#FFE040" : "#FFD000",
             letterSpacing: "0.12em",
             textTransform: "uppercase",
             fontWeight: 500,
+            transition: "color 0.3s",
           }}
         >
           <span>View Report</span>
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 20 20"
+            fill="none"
+            style={{
+              transform: hovered ? "translateX(4px)" : "translateX(0)",
+              transition: "transform 0.3s ease",
+            }}
+          >
             <path
               d="M4 10h12m0 0l-4-4m4 4l-4 4"
-              stroke="#FFD000"
+              stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
