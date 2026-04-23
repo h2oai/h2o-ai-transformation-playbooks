@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Transformation in Finance — Executive Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* H2O.ai Brand Colors */
+  --navy: #111111;       /* H2O Black */
+  --navy2: #1a1a1a;      /* H2O Dark */
+  --gold: #FFD000;       /* H2O Summer Yellow */
+  --gold-light: #FFE040; /* Yellow light */
+  --gold-pale: #FFFBE6;  /* Yellow pale tint */
+  --white: #ffffff;
+  --off-white: #F7F7F7;  /* H2O Light Gray */
+  --text: #111111;
+  --text-mid: #444444;
+  --text-light: #888888;
+  --border: #E2E2E2;
+  --border-strong: #C8C8C8;
+  /* AI type colors — tuned for H2O yellow-black world */
+  --ai-color: #1A5C9E;
+  --ai-bg: #EAF2FB;
+  --ai-border: #B8D4EE;
+  --genai-color: #7A3B00;
+  --genai-bg: #FFF3E0;
+  --genai-border: #FFCC80;
+  --agentic-color: #1B5E20;
+  --agentic-bg: #E8F5E9;
+  --agentic-border: #A5D6A7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════ */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ════════════════════════════════
+   COVER
+════════════════════════════════ */
+.cover {
+  background: var(--navy);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,208,0,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,208,0,0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.cover-glow {
+  position: absolute;
+  top: -160px; right: -160px;
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(255,208,0,0.14) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.cover-glow2 {
+  position: absolute;
+  bottom: -100px; left: -100px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(255,208,0,0.06) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.cover-header {
+  padding: 44px 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255,208,0,0.22);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-box {
+  width: 34px; height: 34px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.logo-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cover-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.28);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cover-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 72px;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.cover-eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+.cover-eyebrow-text {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cover-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(50px, 6.5vw, 86px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -0.015em;
+  margin-bottom: 28px;
+}
+
+.cover-h1 em { font-style: italic; color: var(--gold-light); }
+
+.cover-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  max-width: 500px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.cover-stats {
+  display: flex;
+  gap: 0;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,208,0,0.22);
+  padding-top: 40px;
+}
+
+.cstat {
+  padding-right: 48px;
+  margin-right: 48px;
+  border-right: 1px solid rgba(255,208,0,0.22);
+}
+.cstat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+.cstat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.cstat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cover-footer {
+  padding: 28px 72px;
+  border-top: 1px solid rgba(255,208,0,0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-footer-left {
+  font-size: 10px;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cover-scroll-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.2s;
+}
+.cover-scroll-btn:hover { color: var(--gold); }
+.scroll-circle {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s;
+}
+.cover-scroll-btn:hover .scroll-circle { border-color: var(--gold); }
+
+/* ════════════════════════════════
+   STICKY NAV
+════════════════════════════════ */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  height: 56px;
+}
+
+.snav-brand {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.snav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.snav-link {
+  padding: 6px 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+}
+.snav-link:hover { color: var(--navy); background: var(--off-white); }
+.snav-link.active { background: var(--gold); color: #111111; }
+
+.snav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.snav-filter-group {
+  display: flex;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.snav-filter {
+  padding: 4px 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  font-family: 'Inter', sans-serif;
+}
+.snav-filter:hover { color: var(--text); }
+.snav-filter.active { background: var(--gold); color: #111111; }
+
+/* ════════════════════════════════
+   EXECUTIVE SUMMARY SECTION
+════════════════════════════════ */
+.exec-summary {
+  background: var(--white);
+  padding: 80px 72px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.section-label-line { width: 28px; height: 1px; background: var(--gold); }
+.section-label-text {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.exec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.exec-headline {
+  font-family: 'Syne', sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.exec-headline em { font-style: italic; color: var(--gold); }
+
+.exec-text {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.exec-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pillar:last-child { border-bottom: none; }
+
+.pillar-bar { border-radius: 2px; }
+.pillar-bar.ai { background: var(--ai-color); }
+.pillar-bar.genai { background: var(--genai-color); }
+.pillar-bar.agentic { background: var(--agentic-color); }
+
+.pillar-type {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.pillar-type.ai { color: var(--ai-color); }
+.pillar-type.genai { color: var(--genai-color); }
+.pillar-type.agentic { color: var(--agentic-color); }
+
+.pillar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.pillar-desc {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ════════════════════════════════
+   TABLE OF CONTENTS
+════════════════════════════════ */
+.toc-section {
+  background: var(--navy);
+  padding: 80px 72px;
+  border-bottom: 1px solid rgba(255,208,0,0.18);
+}
+
+.toc-header {
+  margin-bottom: 48px;
+}
+
+.toc-header-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.toc-header-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--white);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.toc-item:hover {
+  background: rgba(255,208,0,0.09);
+  border-color: rgba(255,208,0,0.25);
+}
+
+.toc-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.5;
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.toc-info { flex: 1; }
+
+.toc-domain {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 4px;
+}
+
+.toc-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+
+.toc-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.05em;
+}
+
+/* ════════════════════════════════
+   LANDSCAPE OVERVIEW
+════════════════════════════════ */
+.landscape {
+  background: var(--white);
+  padding: 80px 72px;
+  border-bottom: 2px solid var(--border);
+}
+
+.landscape-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  margin-bottom: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.landscape-h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1.15;
+}
+.landscape-h2 em { font-style: italic; color: var(--gold); }
+
+.landscape-body {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.8;
+}
+
+/* Legend */
+.legend-row {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--off-white);
+}
+
+.leg-swatch { width: 3px; height: 28px; border-radius: 2px; flex-shrink: 0; }
+.leg-name { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.leg-desc { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+
+/* Domain rows */
+.domain-block { margin-bottom: 56px; }
+
+.domain-hdr {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--navy);
+  margin-bottom: 20px;
+}
+
+.d-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-align: right;
+  padding-right: 18px;
+  border-right: 1px solid var(--border);
+}
+
+.d-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.d-sub {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+}
+
+.d-badge {
+  font-size: 10px;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 2px;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+/* Card grid for overview */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.ov-card {
+  background: var(--white);
+  padding: 22px 22px 18px;
+  position: relative;
+  transition: background 0.18s;
+  cursor: pointer;
+}
+.ov-card:hover { background: var(--off-white); }
+
+.ov-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.22s;
+}
+.ov-card:hover::before { transform: scaleY(1); }
+
+.ov-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ov-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.type-chip {
+  flex-shrink: 0;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.chip-ai { background: var(--ai-bg); color: var(--ai-color); }
+.chip-genai { background: var(--genai-bg); color: var(--genai-color); }
+.chip-agentic { background: var(--agentic-bg); color: var(--agentic-color); }
+
+.ov-desc {
+  font-size: 11px;
+  color: var(--text-mid);
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.ov-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.otag {
+  font-size: 9px;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-light);
+}
+
+.ov-dots {
+  display: flex;
+  gap: 3px;
+  margin-top: 12px;
+}
+
+.ov-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+.ov-dot.on { background: var(--gold); }
+
+.ov-card.hidden { display: none; }
+.domain-block.hidden { display: none; }
+
+/* ════════════════════════════════
+   DEEP DIVE SECTION
+════════════════════════════════ */
+.deepdive-section {
+  background: var(--off-white);
+}
+
+.deepdive-chapter-header {
+  background: var(--navy);
+  padding: 56px 72px;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  border-top: 4px solid var(--gold);
+  border-left: none;
+}
+
+.chapter-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 56px;
+  font-weight: 300;
+  color: rgba(255,208,0,0.30);
+  line-height: 1;
+  text-align: right;
+}
+
+.chapter-titles {}
+.chapter-domain {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.chapter-subdesc {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+}
+
+.chapter-context {
+  max-width: 360px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* Use case detail card */
+.uc-wrapper {
+  padding: 0 72px 72px;
+}
+
+.uc-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: none;
+  margin-bottom: 2px;
+}
+
+.uc-card:first-child { border-top: 1px solid var(--border); }
+
+.uc-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 24px;
+  padding: 32px 36px 0;
+}
+
+.uc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.uc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.uc-type-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.uc-chip {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+.uc-impact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.uc-impact-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+.uc-impact-dot.on { background: var(--gold); }
+
+.uc-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  padding: 24px 36px 32px;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.uc-col {
+  padding: 0 28px;
+  border-right: 1px solid var(--border);
+}
+.uc-col:first-child { padding-left: 0; }
+.uc-col:last-child { padding-right: 0; border-right: none; }
+
+.uc-col-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold-pale);
+}
+
+.uc-col-text {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.75;
+}
+
+.uc-col-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.uc-col-list li {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+
+.uc-col-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.uc-footer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 36px;
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.uc-tag {
+  font-size: 9px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+/* ════════════════════════════════
+   PAGE FOOTER
+════════════════════════════════ */
+.page-footer {
+  background: var(--navy);
+  padding: 52px 72px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.pf-quote {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+.pf-divider { width: 1px; height: 72px; background: rgba(255,208,0,0.25); margin: 0 auto; }
+
+.pf-right { text-align: right; }
+.pf-right p { font-size: 10px; color: rgba(255,255,255,0.22); letter-spacing: 0.1em; text-transform: uppercase; line-height: 2.2; }
+.pf-right strong { color: rgba(255,255,255,0.45); font-weight: 500; }
+
+/* ════════════════════════════════
+   ANIMATION
+════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.uc-card { animation: fadeUp 0.4s ease both; }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 1100px) {
+  .cover-header, .cover-body, .cover-footer { padding-left: 40px; padding-right: 40px; }
+  .exec-summary, .toc-section, .landscape, .uc-wrapper { padding-left: 40px; padding-right: 40px; }
+  .deepdive-chapter-header { padding: 40px; }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .exec-grid, .landscape-intro { grid-template-columns: 1fr; gap: 40px; }
+  .uc-body { grid-template-columns: 1fr; }
+  .uc-col { padding: 16px 0; border-right: none; border-bottom: 1px solid var(--border); }
+  .uc-col:last-child { border-bottom: none; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .page-footer { grid-template-columns: 1fr; }
+  .pf-divider, .pf-right { display: none; }
+}
+
+@media (max-width: 720px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .cover-stats { flex-direction: column; }
+  .sticky-nav { padding: 0 20px; }
+  .snav-links { display: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PATCH: User-requested improvements
+───────────────────────────────────────────────────────────── */
+
+/* 2a. Increase subheading / column label font sizes */
+.uc-col-label {
+  font-size: 13px !important;
+  letter-spacing: 0.15em;
+  color: #111111 !important;
+}
+.uc-col-text {
+  font-size: 14px !important;
+  line-height: 1.8;
+}
+.uc-col-list li {
+  font-size: 14px !important;
+  line-height: 1.65;
+}
+
+/* 2b. Make use-case numbers bigger & clearly visible */
+.uc-num {
+  font-size: 13px !important;
+  color: var(--navy) !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* 2c. TOC numbers — increase opacity so they read clearly */
+.toc-num {
+  opacity: 0.85 !important;
+}
+
+/* 2d. Chapter numbers — brighter yellow so visible on dark bg */
+.chapter-num {
+  color: rgba(255,208,0,0.75) !important;
+}
+
+/* 2e. Remove AI-type chip boxes on cards (both overview & use-case) */
+.type-chip,
+.uc-chip {
+  display: none !important;
+}
+
+/* 2f. Remove tech-tag footer bars on use-case cards */
+.uc-footer-bar {
+  display: none !important;
+}
+
+/* 2g. Remove keyword tags on overview cards */
+.ov-tags {
+  display: none !important;
+}
+
+/* 2h. Remove the AI-paradigm legend row in the landscape section */
+.legend-row {
+  display: none !important;
+}
+
+/* 2i. Domain numbers in landscape — larger and black */
+.d-num {
+  font-size: 38px !important;
+  color: #111111 !important;
+  letter-spacing: 0.05em;
+}
+
+/* 2j. Remove uc-col right border */
+.uc-col {
+  border-right: none !important;
+}
+
+/* 2k. Remove card-grid background and border */
+.card-grid {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 2l. ov-desc font size */
+.ov-desc {
+  font-size: 12px !important;
+}
+
+/* 2m. toc-sub font size */
+.toc-sub {
+  font-size: 12px !important;
+}
+
+/* 2n. Hide nav filter buttons */
+.snav-filter-group {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL LOGO — fixed top-right across all pages
+───────────────────────────────────────────────────────────── */
+.global-logo-fixed {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  z-index: 9999;
+  height: 48px;
+  width: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  pointer-events: none;
+}
+.global-logo-fixed svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Global H2O logo — visible on every page -->
+<div class="global-logo-fixed" aria-hidden="true">
+  <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600.28 600.28"><defs><style>.cls-1{fill:#54585a;}.cls-1,.cls-2,.cls-3{stroke-width:0px;}.cls-2{fill:#161616;}.cls-3{fill:#ffe600;}</style></defs><rect id="Fill-1" class="cls-3" width="600.28" height="600.28" rx="23.24" ry="23.24"/><path class="cls-2" d="m174.33,246.06v92.78h-21.47v-38.04h-42.15v38.04h-21.47v-92.78h21.47v36.58h42.15v-36.58h21.47Z"/><path class="cls-2" d="m259.81,321.34v17.5h-70.11v-13.92l35.79-33.8c8.22-7.82,9.67-12.59,9.67-17.1,0-7.29-5.04-11.53-14.84-11.53-7.95,0-14.71,3.05-19.22,9.28l-15.64-10.07c7.16-10.47,20.15-17.23,36.85-17.23,20.68,0,34.46,10.6,34.46,27.44,0,9.01-2.52,17.23-15.51,29.29l-21.34,20.15h39.89Z"/><path class="cls-2" d="m268.69,292.45c0-27.57,21.47-47.98,50.76-47.98s50.76,20.28,50.76,47.98-21.6,47.98-50.76,47.98-50.76-20.41-50.76-47.98Zm79.79,0c0-17.63-12.46-29.69-29.03-29.69s-29.03,12.06-29.03,29.69,12.46,29.69,29.03,29.69,29.03-12.06,29.03-29.69Z"/><path class="cls-1" d="m377.23,326.91c0-7.69,5.7-12.72,12.86-12.72s12.86,5.04,12.86,12.72-5.7,12.99-12.86,12.99-12.86-5.43-12.86-12.99Z"/><path class="cls-1" d="m481.4,298.15v40.69h-19.35v-8.88c-3.84,6.49-11.27,9.94-21.74,9.94-16.7,0-26.64-9.28-26.64-21.6s8.88-21.34,30.62-21.34h16.43c0-8.88-5.3-14.05-16.43-14.05-7.55,0-15.37,2.52-20.54,6.63l-7.42-14.45c7.82-5.57,19.35-8.61,30.75-8.61,21.74,0,34.33,10.07,34.33,31.68Zm-20.68,18.16v-7.29h-14.18c-9.67,0-12.72,3.58-12.72,8.35,0,5.17,4.37,8.61,11.66,8.61,6.89,0,12.86-3.18,15.24-9.67Z"/><path class="cls-1" d="m497.56,246.06c0-6.49,5.17-11.53,12.86-11.53s12.86,4.77,12.86,11.13c0,6.89-5.17,11.93-12.86,11.93s-12.86-5.04-12.86-11.53Zm2.52,21.47h20.68v71.31h-20.68v-71.31Z"/></svg>
+</div>
+
+<!-- ══════════════════════════════════════════
+  COVER
+══════════════════════════════════════════ -->
+<div class="page cover" id="top">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow2"></div>
+
+  <header class="cover-header">
+    <div class="logo-wrap" style="display:flex;align-items:center;gap:12px;">
+      <div style="height:44px;width:44px;border-radius:6px;overflow:hidden;flex-shrink:0;">
+        <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600.28 600.28"><defs><style>.cls-1{fill:#54585a;}.cls-1,.cls-2,.cls-3{stroke-width:0px;}.cls-2{fill:#161616;}.cls-3{fill:#ffe600;}</style></defs><rect id="Fill-1" class="cls-3" width="600.28" height="600.28" rx="23.24" ry="23.24"/><path class="cls-2" d="m174.33,246.06v92.78h-21.47v-38.04h-42.15v38.04h-21.47v-92.78h21.47v36.58h42.15v-36.58h21.47Z"/><path class="cls-2" d="m259.81,321.34v17.5h-70.11v-13.92l35.79-33.8c8.22-7.82,9.67-12.59,9.67-17.1,0-7.29-5.04-11.53-14.84-11.53-7.95,0-14.71,3.05-19.22,9.28l-15.64-10.07c7.16-10.47,20.15-17.23,36.85-17.23,20.68,0,34.46,10.6,34.46,27.44,0,9.01-2.52,17.23-15.51,29.29l-21.34,20.15h39.89Z"/><path class="cls-2" d="m268.69,292.45c0-27.57,21.47-47.98,50.76-47.98s50.76,20.28,50.76,47.98-21.6,47.98-50.76,47.98-50.76-20.41-50.76-47.98Zm79.79,0c0-17.63-12.46-29.69-29.03-29.69s-29.03,12.06-29.03,29.69,12.46,29.69,29.03,29.69,29.03-12.06,29.03-29.69Z"/><path class="cls-1" d="m377.23,326.91c0-7.69,5.7-12.72,12.86-12.72s12.86,5.04,12.86,12.72-5.7,12.99-12.86,12.99-12.86-5.43-12.86-12.99Z"/><path class="cls-1" d="m481.4,298.15v40.69h-19.35v-8.88c-3.84,6.49-11.27,9.94-21.74,9.94-16.7,0-26.64-9.28-26.64-21.6s8.88-21.34,30.62-21.34h16.43c0-8.88-5.3-14.05-16.43-14.05-7.55,0-15.37,2.52-20.54,6.63l-7.42-14.45c7.82-5.57,19.35-8.61,30.75-8.61,21.74,0,34.33,10.07,34.33,31.68Zm-20.68,18.16v-7.29h-14.18c-9.67,0-12.72,3.58-12.72,8.35,0,5.17,4.37,8.61,11.66,8.61,6.89,0,12.86-3.18,15.24-9.67Z"/><path class="cls-1" d="m497.56,246.06c0-6.49,5.17-11.53,12.86-11.53s12.86,4.77,12.86,11.13c0,6.89-5.17,11.93-12.86,11.93s-12.86-5.04-12.86-11.53Zm2.52,21.47h20.68v71.31h-20.68v-71.31Z"/></svg>
+      </div>
+    </div>
+    <span class="cover-meta">Executive Briefing &nbsp;·&nbsp; 2026</span>
+  </header>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">
+      <div class="cover-eyebrow-line"></div>
+      <span class="cover-eyebrow-text">Artificial Intelligence for Finance Leadership</span>
+    </div>
+    <h1 class="cover-h1">AI Transformation<br>in the <em>CFO Office</em></h1>
+    <p class="cover-sub">A comprehensive landscape of AI, Generative AI, and Agentic AI opportunities across the modern finance function — from operational efficiency to strategic intelligence.</p>
+    <div class="cover-stats">
+      <div class="cstat"><div class="cstat-num">55+</div><div class="cstat-label">Use Cases Mapped</div></div>
+      <div class="cstat"><div class="cstat-num">8</div><div class="cstat-label">Finance Domains</div></div>
+      <div class="cstat"><div class="cstat-num">3</div><div class="cstat-label">AI Paradigms</div></div>
+      <div class="cstat"><div class="cstat-num">40–70%</div><div class="cstat-label">Efficiency Gains Possible</div></div>
+    </div>
+  </div>
+
+  <footer class="cover-footer">
+    <span class="cover-footer-left">Confidential — For Executive Review Only</span>
+    <button class="cover-scroll-btn" onclick="document.getElementById('exec-summary').scrollIntoView({behavior:'smooth'})">
+      Begin Reading
+      <div class="scroll-circle">
+        <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1.5v6M2 5.5l2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </div>
+    </button>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+  STICKY NAV
+══════════════════════════════════════════ -->
+<nav class="sticky-nav">
+  <span class="snav-brand">CFO AI Briefing</span>
+  <div class="snav-links">
+    <a class="snav-link" href="#exec-summary">Overview</a>
+    <a class="snav-link" href="#toc">Contents</a>
+    <a class="snav-link" href="#landscape">Landscape</a>
+    <a class="snav-link" href="#deepdive">Deep Dives</a>
+  </div>
+  <div class="snav-right">
+    <div class="snav-filter-group">
+      <button class="snav-filter active" onclick="applyFilter('all',this)">All</button>
+      <button class="snav-filter" onclick="applyFilter('AI/ML',this)">AI/ML</button>
+      <button class="snav-filter" onclick="applyFilter('GenAI',this)">Gen AI</button>
+      <button class="snav-filter" onclick="applyFilter('Agentic',this)">Agentic</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+  EXECUTIVE SUMMARY
+══════════════════════════════════════════ -->
+<section class="exec-summary" id="exec-summary">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Executive Summary</span>
+  </div>
+  <div class="exec-grid">
+    <div>
+      <h2 class="exec-headline">The finance function stands at an <em>inflection point</em></h2>
+      <p class="exec-text">For decades, finance teams have operated on the same fundamental model: collect data, reconcile, report, and advise. The tools have evolved — from ledger books to ERP systems to cloud analytics — but the underlying human effort has remained largely constant.</p>
+      <p class="exec-text">AI changes this equation fundamentally. Not incrementally. Predictive models, large language models, and autonomous agentic systems now make it possible to automate entire workflows, not just individual tasks. The CFO who understands this shift will restructure the finance function as a strategic intelligence engine rather than a transactional processing center.</p>
+      <p class="exec-text">This briefing maps 55+ specific, actionable AI use cases across eight core finance domains — from FP&A and controllership through to M&A and investor relations. Each use case includes a description, implementation pathway, and expected business impact.</p>
+    </div>
+    <div class="exec-pillars">
+      <div class="pillar">
+        <div class="pillar-bar ai"></div>
+        <div>
+          <div class="pillar-type ai">AI / ML</div>
+          <div class="pillar-title">Predictive &amp; Analytical Intelligence</div>
+          <div class="pillar-desc">Machine learning models that predict future outcomes, detect anomalies, classify transactions, and optimise decisions. Replaces intuition-based judgement with statistically rigorous, data-driven signals.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bar genai"></div>
+        <div>
+          <div class="pillar-type genai">Generative AI</div>
+          <div class="pillar-title">Language &amp; Document Intelligence</div>
+          <div class="pillar-desc">Large language models that read, interpret, generate, and summarise financial documents and narratives. Transforms hours of analyst drafting into minutes of human review.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-bar agentic"></div>
+        <div>
+          <div class="pillar-type agentic">Agentic AI</div>
+          <div class="pillar-title">Autonomous Workflow Orchestration</div>
+          <div class="pillar-desc">AI agents that operate across systems, tools, and data sources to execute multi-step finance workflows end-to-end — without human intervention at each step. The highest-value tier of AI capability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  TABLE OF CONTENTS
+══════════════════════════════════════════ -->
+<section class="toc-section" id="toc">
+  <div class="toc-header">
+    <div class="toc-header-label">Contents</div>
+    <div class="toc-header-title">Eight Domains of Finance AI</div>
+  </div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#domain-fpa">
+      <div class="toc-num">01</div>
+      <div class="toc-info">
+        <div class="toc-domain">Financial Planning &amp; Analysis</div>
+        <div class="toc-sub">Forecasting · Budgeting · Scenario Modelling · Variance Analysis</div>
+      </div>
+      <div class="toc-count">6 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-accounting">
+      <div class="toc-num">02</div>
+      <div class="toc-info">
+        <div class="toc-domain">Accounting &amp; Controllership</div>
+        <div class="toc-sub">GL · Reconciliation · Journal Entries · Audit Readiness</div>
+      </div>
+      <div class="toc-count">5 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-treasury">
+      <div class="toc-num">03</div>
+      <div class="toc-info">
+        <div class="toc-domain">Treasury &amp; Cash Management</div>
+        <div class="toc-sub">Cash Forecasting · Liquidity · FX Risk · Working Capital</div>
+      </div>
+      <div class="toc-count">5 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-ap">
+      <div class="toc-num">04</div>
+      <div class="toc-info">
+        <div class="toc-domain">Accounts Payable &amp; Procure-to-Pay</div>
+        <div class="toc-sub">Invoice Processing · Vendor Management · Spend Analytics</div>
+      </div>
+      <div class="toc-count">6 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-tax">
+      <div class="toc-num">05</div>
+      <div class="toc-info">
+        <div class="toc-domain">Tax &amp; Regulatory Compliance</div>
+        <div class="toc-sub">Tax Provision · Transfer Pricing · VAT/GST · Filings</div>
+      </div>
+      <div class="toc-count">6 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-risk">
+      <div class="toc-num">06</div>
+      <div class="toc-info">
+        <div class="toc-domain">Risk Management &amp; Internal Audit</div>
+        <div class="toc-sub">Control Testing · Fraud Detection · SOX · Risk Quantification</div>
+      </div>
+      <div class="toc-count">6 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-ir">
+      <div class="toc-num">07</div>
+      <div class="toc-info">
+        <div class="toc-domain">Investor Relations &amp; External Reporting</div>
+        <div class="toc-sub">Earnings Prep · ESG · Analyst Management · Disclosures</div>
+      </div>
+      <div class="toc-count">5 cases</div>
+    </a>
+    <a class="toc-item" href="#domain-ma">
+      <div class="toc-num">08</div>
+      <div class="toc-info">
+        <div class="toc-domain">Strategic Finance &amp; M&amp;A</div>
+        <div class="toc-sub">Due Diligence · Valuation · Capital Allocation · PMI</div>
+      </div>
+      <div class="toc-count">6 cases</div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+  LANDSCAPE OVERVIEW
+══════════════════════════════════════════ -->
+<section class="landscape" id="landscape">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Use Case Landscape</span>
+  </div>
+  <div class="landscape-intro">
+    <h2 class="landscape-h2">The complete <em>AI opportunity map</em> for finance</h2>
+    <div>
+      <p class="landscape-body">The cards below represent the full landscape of AI use cases across finance. Each is tagged by AI paradigm. Use the filter controls in the navigation bar to isolate use cases by capability type. Scroll further for detailed deep-dive profiles on each use case.</p>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-row">
+    <div class="leg-item">
+      <div class="leg-swatch" style="background:var(--ai-color)"></div>
+      <div><div class="leg-name" style="color:var(--ai-color)">AI / ML</div><div class="leg-desc">Predictive · Anomaly Detection · Optimisation</div></div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-swatch" style="background:var(--genai-color)"></div>
+      <div><div class="leg-name" style="color:var(--genai-color)">Generative AI</div><div class="leg-desc">Language · Documents · Q&amp;A · Drafting</div></div>
+    </div>
+    <div class="leg-item">
+      <div class="leg-swatch" style="background:var(--agentic-color)"></div>
+      <div><div class="leg-name" style="color:var(--agentic-color)">Agentic AI</div><div class="leg-desc">Autonomous · Multi-step · End-to-end Workflows</div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 01 -->
+  <div class="domain-block" id="domain-fpa-ov" data-domain="fpa">
+    <div class="domain-hdr">
+      <div class="d-num">01</div>
+      <div><div class="d-title">Financial Planning &amp; Analysis</div><div class="d-sub">Forecasting · Budgeting · Scenario Modelling · Variance Analysis</div></div>
+      <div class="d-badge">6 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Predictive Revenue Forecasting</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML models on historical sales, CRM pipeline &amp; macro indicators produce rolling forecasts with calibrated confidence intervals.</p><div class="ov-tags"><span class="otag">Time Series</span><span class="otag">Revenue</span><span class="otag">Forecasting</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Automated Budget Narrative Generation</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">LLM reads budget-vs-actuals data and auto-drafts management commentary and board narratives — reducing prep time 70%+.</p><div class="ov-tags"><span class="otag">Board Pack</span><span class="otag">Variance</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Autonomous Scenario Planning Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent reruns financial model across macro shock scenarios and surfaces ranked P&amp;L impacts for CFO decision-making.</p><div class="ov-tags"><span class="otag">Scenario</span><span class="otag">What-If</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Driver-Based Forecast Modelling</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML identifies top operational KPIs that best predict financials, enabling bottom-up forecasting anchored to business drivers.</p><div class="ov-tags"><span class="otag">Driver Analysis</span><span class="otag">KPI</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Natural Language FP&amp;A Copilot</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">Finance teams query the data warehouse in plain English and receive instant analysis with charts — no data engineering tickets.</p><div class="ov-tags"><span class="otag">NL Query</span><span class="otag">Self-Service</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Month-End Close Acceleration Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent orchestrates close checklist: reconciling sub-ledgers, chasing accruals, flagging journals, tracking status in real time.</p><div class="ov-tags"><span class="otag">Close</span><span class="otag">Orchestration</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 02 -->
+  <div class="domain-block" id="domain-acc-ov" data-domain="accounting">
+    <div class="domain-hdr">
+      <div class="d-num">02</div>
+      <div><div class="d-title">Accounting &amp; Controllership</div><div class="d-sub">GL · Reconciliation · Journal Entries · Audit Readiness</div></div>
+      <div class="d-badge">5 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Anomalous Journal Entry Detection</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">Unsupervised ML flags unusual journal entries — late postings, round-dollar amounts, atypical account combinations — before publish.</p><div class="ov-tags"><span class="otag">Fraud Prevention</span><span class="otag">GL</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Automated Account Reconciliation Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent matches transactions across bank, ERP, and sub-ledgers — auto-resolves standard breaks and escalates complex mismatches.</p><div class="ov-tags"><span class="otag">Reconciliation</span><span class="otag">ERP</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Intelligent GL Coding Assistant</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">LLM reads invoice descriptions and recommends GL account, cost centre, project code — learning from accountant overrides over time.</p><div class="ov-tags"><span class="otag">GL Coding</span><span class="otag">Invoice</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Audit Evidence Package Generator</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI retrieves documents from multiple systems per auditor PBC lists, organises packages, and drafts explanatory cover memos.</p><div class="ov-tags"><span class="otag">Audit</span><span class="otag">PBC</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Revenue Recognition Classifier</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML analyses contract terms to determine ASC 606 / IFRS 15 treatment, reducing manual review and improving consistency.</p><div class="ov-tags"><span class="otag">ASC 606</span><span class="otag">IFRS 15</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 03 -->
+  <div class="domain-block" id="domain-treas-ov" data-domain="treasury">
+    <div class="domain-hdr">
+      <div class="d-num">03</div>
+      <div><div class="d-title">Treasury &amp; Cash Management</div><div class="d-sub">Cash Forecasting · Liquidity · FX Risk · Working Capital</div></div>
+      <div class="d-badge">5 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Daily Cash Flow Forecasting</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML predicts daily entity-level cash inflows and outflows using AR/AP aging, payment behaviour, and seasonal patterns.</p><div class="ov-tags"><span class="otag">Cash Flow</span><span class="otag">Liquidity</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">FX Exposure &amp; Hedging Optimiser</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">RL model suggests optimal hedging structures given exposure profiles, cost of hedging, and board-approved risk tolerance.</p><div class="ov-tags"><span class="otag">FX Risk</span><span class="otag">Hedging</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Working Capital Optimisation Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent monitors DSO, DPO, DIO continuously — triggers collections workflows and recommends payment timing adjustments.</p><div class="ov-tags"><span class="otag">DSO/DPO</span><span class="otag">Collections</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Bank Covenant Monitoring &amp; Reporting</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI extracts covenant definitions from credit agreements, tracks compliance ratios, and issues early-warning alerts on breach risk.</p><div class="ov-tags"><span class="otag">Covenants</span><span class="otag">Debt</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Intercompany Netting Optimiser</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML optimises intercompany settlement across currency pairs and entities — reducing cross-border payment volume and FX costs.</p><div class="ov-tags"><span class="otag">Intercompany</span><span class="otag">Netting</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 04 -->
+  <div class="domain-block" id="domain-ap-ov" data-domain="ap">
+    <div class="domain-hdr">
+      <div class="d-num">04</div>
+      <div><div class="d-title">Accounts Payable &amp; Procure-to-Pay</div><div class="d-sub">Invoice Processing · Vendor Management · Spend Analytics · Compliance</div></div>
+      <div class="d-badge">6 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">End-to-End Touchless Invoice Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Ingests invoices via email/PDF/EDI, validates against PO &amp; receipts, routes exceptions, posts to ERP — 80%+ touchless.</p><div class="ov-tags"><span class="otag">Touchless AP</span><span class="otag">OCR</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Duplicate Payment Prevention</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">Fuzzy-matching ML identifies duplicate invoices despite variations in vendor name, amount, date, or reference number.</p><div class="ov-tags"><span class="otag">Duplicate</span><span class="otag">Fraud</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Vendor Contract Intelligence</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">LLM indexes vendor contract library for structured queries: MFN clauses, auto-renewals, pricing terms — enabling savings at scale.</p><div class="ov-tags"><span class="otag">Contracts</span><span class="otag">Procurement</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Spend Classification &amp; Analytics</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML maps unstructured spend to a standardised taxonomy for granular analytics, benchmark comparisons, and sourcing decisions.</p><div class="ov-tags"><span class="otag">Spend</span><span class="otag">Taxonomy</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Supplier Financial Risk Monitor</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent monitors critical suppliers via news, credit ratings, and filings — generating tiered risk alerts and draft mitigation plans.</p><div class="ov-tags"><span class="otag">Supplier Risk</span><span class="otag">Monitoring</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Policy Compliance Checker</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI validates purchase requisitions against procurement policy — flagging violations and missing approvals before transactions process.</p><div class="ov-tags"><span class="otag">Policy</span><span class="otag">Compliance</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 05 -->
+  <div class="domain-block" id="domain-tax-ov" data-domain="tax">
+    <div class="domain-hdr">
+      <div class="d-num">05</div>
+      <div><div class="d-title">Tax &amp; Regulatory Compliance</div><div class="d-sub">Tax Provision · Transfer Pricing · VAT/GST · Regulatory Filings</div></div>
+      <div class="d-badge">6 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Tax Research &amp; Ruling Assistant</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">RAG-powered assistant over tax codes and rulings answers specific questions with cited references in seconds.</p><div class="ov-tags"><span class="otag">Tax Research</span><span class="otag">RAG</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Transfer Pricing Documentation Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent retrieves intercompany data, benchmarks against comparables, and drafts OECD-compliant Master File and Local File packages.</p><div class="ov-tags"><span class="otag">Transfer Pricing</span><span class="otag">OECD</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Tax Provision Automation</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML accelerates ETR calculations, identifies deferred tax movements, and flags jurisdictions with anomalous assumptions.</p><div class="ov-tags"><span class="otag">ETR</span><span class="otag">Provision</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Regulatory Filing Drafting Assistant</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">Gen AI drafts SEC filings (10-K, MD&A), statutory accounts, and APRA/ASIC reports from structured data with mandatory human review.</p><div class="ov-tags"><span class="otag">SEC</span><span class="otag">10-K/MD&A</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Multi-Country VAT/GST Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent validates VAT treatment across 30+ jurisdictions, prepares returns, reconciles to GL, and files with tax authorities.</p><div class="ov-tags"><span class="otag">VAT/GST</span><span class="otag">Multi-country</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Pillar Two Global Tax Modelling</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML calculates effective rates by jurisdiction under OECD Pillar Two rules and simulates restructuring to optimise group tax position.</p><div class="ov-tags"><span class="otag">Pillar Two</span><span class="otag">GloBE</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 06 -->
+  <div class="domain-block" id="domain-risk-ov" data-domain="risk">
+    <div class="domain-hdr">
+      <div class="d-num">06</div>
+      <div><div class="d-title">Risk Management &amp; Internal Audit</div><div class="d-sub">Control Testing · Fraud Detection · SOX · Risk Quantification</div></div>
+      <div class="d-badge">6 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Continuous Control Monitoring</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML monitors 100% of transactions against SOD violations, approval limits, and policy exceptions — replacing sample-based testing.</p><div class="ov-tags"><span class="otag">SOX</span><span class="otag">Controls</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Internal Audit Planning &amp; Execution Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent scores audit universe by risk, assigns fieldwork, drafts programmes, and tracks finding remediation to confirmed closure.</p><div class="ov-tags"><span class="otag">Audit Planning</span><span class="otag">Risk Scoring</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Employee Expense Fraud Detection</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML reviews 100% of expense claims for duplicate receipts, inflated amounts, out-of-policy categories before reimbursement.</p><div class="ov-tags"><span class="otag">Expenses</span><span class="otag">Fraud</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Executive Risk Briefing Synthesiser</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI synthesises risk registers, control failures, and threat intelligence into board-ready risk reports with heat maps and actions.</p><div class="ov-tags"><span class="otag">Risk Report</span><span class="otag">Board</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">B2B Credit Risk Scoring</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML scores customer creditworthiness from financials, payment history, and alternative data — enabling dynamic credit limits.</p><div class="ov-tags"><span class="otag">Credit Risk</span><span class="otag">AR</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Regulatory Change Management Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent monitors regulatory publications, maps changes to affected controls, and initiates remediation workflows with owners and deadlines.</p><div class="ov-tags"><span class="otag">Reg Change</span><span class="otag">Policy</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 07 -->
+  <div class="domain-block" id="domain-ir-ov" data-domain="ir">
+    <div class="domain-hdr">
+      <div class="d-num">07</div>
+      <div><div class="d-title">Investor Relations &amp; External Reporting</div><div class="d-sub">Earnings Preparation · ESG · Analyst Management · Disclosures</div></div>
+      <div class="d-badge">5 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Earnings Call Preparation Suite</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI analyses analyst models and prior transcripts to surface probable questions, draft CFO remarks, and stress-test key messages.</p><div class="ov-tags"><span class="otag">Earnings</span><span class="otag">IR Q&amp;A</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">ESG Data Collection &amp; Reporting</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI aggregates ESG metrics from internal systems, maps to GRI/SASB/TCFD frameworks, and generates draft sustainability sections.</p><div class="ov-tags"><span class="otag">ESG</span><span class="otag">GRI/TCFD</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Analyst Sentiment &amp; Consensus Tracking</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">NLP models track sentiment trajectories across analyst research and media — surfacing emerging concerns for proactive IR response.</p><div class="ov-tags"><span class="otag">NLP</span><span class="otag">Sentiment</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Disclosure Consistency Verification Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent cross-references all external disclosures before filing — press releases, annual report, investor deck — for numerical consistency.</p><div class="ov-tags"><span class="otag">Disclosure</span><span class="otag">Pre-Filing QA</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Capital Markets Narrative Intelligence</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI monitors competitor earnings, investor day materials, and activist communications — synthesising periodic intelligence for CFO.</p><div class="ov-tags"><span class="otag">Competitive Intel</span><span class="otag">Activist</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+  <!-- DOMAIN 08 -->
+  <div class="domain-block" id="domain-ma-ov" data-domain="ma">
+    <div class="domain-hdr">
+      <div class="d-num">08</div>
+      <div><div class="d-title">Strategic Finance &amp; M&amp;A</div><div class="d-sub">Due Diligence · Valuation · Capital Allocation · PMI</div></div>
+      <div class="d-badge">6 Use Cases</div>
+    </div>
+    <div class="card-grid">
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">M&amp;A Due Diligence Agent</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent ingests VDR documents, extracts financial &amp; legal facts, surfaces red flags with source citations, and produces a structured report.</p><div class="ov-tags"><span class="otag">M&amp;A</span><span class="otag">VDR</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Valuation Model Q&amp;A Copilot</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI understands DCF/LBO model logic and responds to NL queries with instant recalculation and plain-English interpretation.</p><div class="ov-tags"><span class="otag">Valuation</span><span class="otag">IRR/DCF</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Capital Allocation Optimisation</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">Portfolio model ranks capital deployment options by risk-adjusted return — enabling rigorous capital structure decision-making.</p><div class="ov-tags"><span class="otag">Capital</span><span class="otag">ROIC</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="GenAI"><div class="ov-card-top"><div class="ov-title">Competitive Financial Benchmarking</div><span class="type-chip chip-genai">Gen AI</span></div><p class="ov-desc">AI monitors competitor filings and investor materials — synthesising margin, growth, and capital efficiency benchmarks for CFO and Board.</p><div class="ov-tags"><span class="otag">Benchmarking</span><span class="otag">Peer Analysis</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+      <div class="ov-card" data-type="Agentic"><div class="ov-card-top"><div class="ov-title">Post-Merger Integration Tracker</div><span class="type-chip chip-agentic">Agentic</span></div><p class="ov-desc">Agent tracks synergy delivery against deal thesis, monitors integration milestones, flags at-risk items, and produces PMI status packs.</p><div class="ov-tags"><span class="otag">PMI</span><span class="otag">Synergies</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div></div></div>
+      <div class="ov-card" data-type="AI/ML"><div class="ov-card-top"><div class="ov-title">Target Identification &amp; Screening</div><span class="type-chip chip-ai">AI/ML</span></div><p class="ov-desc">ML scans market for acquisition targets matching strategic criteria — scoring candidates by revenue, margins, capabilities, geography.</p><div class="ov-tags"><span class="otag">M&amp;A Pipeline</span><span class="otag">Screening</span></div><div class="ov-dots"><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot on"></div><div class="ov-dot"></div></div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+  DEEP DIVE SECTION
+══════════════════════════════════════════ -->
+<div class="deepdive-section" id="deepdive">
+
+  <!-- ── CHAPTER 01: FP&A ── -->
+  <div id="domain-fpa" class="dd-chapter" data-domain="fpa">
+    <div class="deepdive-chapter-header">
+      <div class="chapter-num">01</div>
+      <div class="chapter-titles">
+        <div class="chapter-domain">Financial Planning &amp; Analysis</div>
+        <div class="chapter-subdesc">Forecasting · Budgeting · Scenario Modelling · Variance Analysis</div>
+      </div>
+      <div class="chapter-context">FP&A is the highest-ROI domain for AI deployment. Forecast accuracy improvements of 20–40% are consistently achievable, and agentic orchestration of the close process typically compresses cycle time by 2–4 days.</div>
+    </div>
+    <div class="uc-wrapper">
+
+      <div class="uc-card" data-type="AI/ML">
+        <div class="uc-header">
+          <div><div class="uc-num">01.01</div><div class="uc-title">Predictive Revenue Forecasting</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">ML models — typically ensembles of gradient boosting (XGBoost, LightGBM) and deep time-series architectures (TFT, N-BEATS) — are trained on historical actuals, CRM pipeline data, marketing funnel metrics, and macroeconomic indicators. The output is a rolling 13-week and 12-month revenue forecast with calibrated confidence intervals at product, geography, and segment levels. This replaces spreadsheet extrapolations and manager intuition with statistically rigorous, continuously updated predictions.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Audit and cleanse 3–5 years of historical revenue data across ERP, CRM, and billing systems</li>
+              <li>Feature engineering: derive seasonality indices, pipeline velocity metrics, and macro leading indicators</li>
+              <li>Train and validate ensemble models with walk-forward cross-validation</li>
+              <li>Deploy via H2O MLOps with automated retraining on monthly actuals</li>
+              <li>Build CFO dashboard showing forecast vs. consensus, confidence bands, and driver attribution</li>
+              <li>Run parallel for two quarters before full cutover from legacy forecast process</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>20–40% reduction in mean absolute forecast error versus spreadsheet methods</li>
+              <li>Analyst time saved on manual forecast preparation: 15–20 hrs/month per FTE</li>
+              <li>Confidence intervals enable risk-adjusted target setting and covenant headroom analysis</li>
+              <li>Earlier visibility of revenue shortfall enables proactive cost management</li>
+              <li>Segment-level granularity improves business partner conversations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">XGBoost</span><span class="uc-tag">TFT</span><span class="uc-tag">MLOps</span><span class="uc-tag">CRM Integration</span><span class="uc-tag">Rolling Forecast</span><span class="uc-tag">Confidence Intervals</span></div>
+      </div>
+
+      <div class="uc-card" data-type="GenAI">
+        <div class="uc-header">
+          <div><div class="uc-num">01.02</div><div class="uc-title">Automated Budget Narrative Generation</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">A large language model ingests structured budget vs. actuals data — variance tables, waterfall charts, prior period comparisons — and auto-drafts management commentary, variance explanations, and board-ready narrative sections in the organisation's house style. The model is fine-tuned or prompted with prior approved narratives to match tone, level of detail, and commentary structure expected by the audit committee and board. Human review and approval is always the final step.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Collect 2–3 years of approved management commentary as few-shot examples</li>
+              <li>Build structured data pipeline from ERP/planning tool to LLM input layer</li>
+              <li>Design prompt templates with variance threshold triggers and commentary hierarchy</li>
+              <li>Implement human-in-the-loop review interface with tracked changes capability</li>
+              <li>Integrate with PowerPoint/Word template generation for pack assembly</li>
+              <li>Train finance team on prompt refinement and review workflow</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>60–80% reduction in analyst time spent writing monthly management commentary</li>
+              <li>Consistent quality and house style across all reporting periods and authors</li>
+              <li>First draft ready within minutes of actuals close, not days</li>
+              <li>Frees senior FP&A time for strategic analysis rather than narrative production</li>
+              <li>Reduces board pack preparation cycle from 5 days to under 2 days</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">LLM</span><span class="uc-tag">RAG</span><span class="uc-tag">Board Pack</span><span class="uc-tag">Variance Analysis</span><span class="uc-tag">Human-in-Loop</span><span class="uc-tag">Template Generation</span></div>
+      </div>
+
+      <div class="uc-card" data-type="Agentic">
+        <div class="uc-header">
+          <div><div class="uc-num">01.03</div><div class="uc-title">Autonomous Scenario Planning Agent</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">An agentic AI system that accepts macro shock inputs from the CFO or CEO — a 200bps rate increase, a 15% demand contraction, an FX devaluation event — and autonomously reruns the connected financial model across bull, base, and bear scenarios. The agent applies predefined assumption logic, executes scenario computations, generates comparative P&L and cash flow output, and delivers a ranked impact analysis with recommended management actions. Scenarios that once took 3 days of analyst effort complete in under one hour.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Instrument the existing financial model with parameterised assumption inputs</li>
+              <li>Build agent orchestration layer with tool calls to the model execution engine</li>
+              <li>Define scenario library: rate scenarios, demand scenarios, FX scenarios, competitive scenarios</li>
+              <li>Create output templates: comparative P&L, cash impact, covenant headroom impact</li>
+              <li>Implement CFO-facing chat interface for natural language scenario requests</li>
+              <li>Add audit trail of all scenario runs for governance and board traceability</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>Scenario turnaround from 3 days to under 1 hour — enabling real-time board discussions</li>
+              <li>Unlimited scenario volume: previously resource-constrained to 2–3 scenarios per cycle</li>
+              <li>CFO can respond to market events on the same day with quantified P&L impact</li>
+              <li>Reduces dependence on one or two key FP&A analysts who hold model knowledge</li>
+              <li>Scenario documentation automatically archived for audit and governance purposes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">Agentic Orchestration</span><span class="uc-tag">Scenario Modelling</span><span class="uc-tag">Financial Model Integration</span><span class="uc-tag">NL Interface</span><span class="uc-tag">Audit Trail</span></div>
+      </div>
+
+      <div class="uc-card" data-type="AI/ML">
+        <div class="uc-header">
+          <div><div class="uc-num">01.04</div><div class="uc-title">Driver-Based Forecast Modelling</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">ML feature importance and SHAP analysis systematically identifies the 10–15 operational KPIs — headcount, conversion rate, ARPU, fleet utilisation, store traffic — that statistically best predict each P&L line. This replaces subjective driver selection with evidence-based linkages, enabling a true bottom-up forecast anchored to operational reality rather than financial history. Operational leaders can now own their portion of the forecast by managing their KPIs, not by manually adjusting financial line items.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Inventory all operational data sources: HR systems, operations dashboards, CRM, billing</li>
+              <li>Run correlation and SHAP analysis across candidate drivers and P&L outcomes</li>
+              <li>Build driver-to-financial translation models with validated elasticities</li>
+              <li>Create driver input interface for operational budget owners (simple KPI inputs)</li>
+              <li>Automate translation of driver inputs to financial forecast at period open</li>
+              <li>Present driver-variance attribution in monthly reporting to shift conversation to operations</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>Forecasting grounded in operational data reduces analyst judgement and bias</li>
+              <li>Operational leaders take ownership of financial outcomes tied to their KPIs</li>
+              <li>Variance explanations become instantly attributable to specific operational changes</li>
+              <li>Enables rolling forecasts without manual financial model rebuilds each period</li>
+              <li>Reduces budget cycle from 3–4 months to 6–8 weeks in mature implementations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">SHAP Analysis</span><span class="uc-tag">Feature Importance</span><span class="uc-tag">Driver-Based Planning</span><span class="uc-tag">Rolling Forecast</span><span class="uc-tag">Operational Integration</span></div>
+      </div>
+
+      <div class="uc-card" data-type="GenAI">
+        <div class="uc-header">
+          <div><div class="uc-num">01.05</div><div class="uc-title">Natural Language FP&amp;A Copilot</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">A conversational AI layer over the data warehouse and financial reporting stack that allows finance team members — and business partners — to ask analytical questions in plain English. "Why did our EBITDA margin compress by 3% in Q2?", "Show me the top 10 cost centres by variance this month", "What is the runway if revenue stays flat?" The system translates NL queries to SQL, executes against the data warehouse, and returns structured results with supporting visualisations and explanatory commentary.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Develop semantic data layer with business-friendly metadata over data warehouse tables</li>
+              <li>Train NL-to-SQL model on finance-domain query patterns and company-specific terminology</li>
+              <li>Implement guardrails: row-level security, query cost limits, result validation</li>
+              <li>Build chart generation layer for automatic visualisation of query results</li>
+              <li>Deploy as web interface and Teams/Slack integration for broad finance team access</li>
+              <li>Create query log for audit and for improving model performance over time</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>Eliminates data engineering ticket backlog for ad-hoc analysis requests</li>
+              <li>Business partners can self-serve analytical insights without finance team mediation</li>
+              <li>Senior finance staff focus on interpretation and action, not data extraction</li>
+              <li>Analysis turnaround from hours/days to seconds</li>
+              <li>Democratises financial data literacy across the organisation without training burden</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">NL-to-SQL</span><span class="uc-tag">Semantic Layer</span><span class="uc-tag">Self-Service Analytics</span><span class="uc-tag">Teams Integration</span><span class="uc-tag">Data Warehouse</span></div>
+      </div>
+
+      <div class="uc-card" data-type="Agentic">
+        <div class="uc-header">
+          <div><div class="uc-num">01.06</div><div class="uc-title">Month-End Close Acceleration Agent</div></div>
+          <div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div>
+        </div>
+        <div class="uc-body">
+          <div class="uc-col">
+            <div class="uc-col-label">Description</div>
+            <p class="uc-col-text">An orchestration agent manages the month-end close checklist end-to-end: it monitors sub-ledger reconciliation status, flags unposted journals with overdue accruals, sends automated chase communications to cost centre owners, escalates unresolved items to the Controller, and maintains a live close dashboard. The agent reduces the burden on the Accounting team from manually tracking 200+ close tasks across email threads and spreadsheets to exception-based management of items requiring human judgement.</p>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Implementation Pathway</div>
+            <ul class="uc-col-list">
+              <li>Map existing month-end close checklist into structured workflow with SLA per task</li>
+              <li>Build ERP integrations to monitor reconciliation, journal, and approval status in real time</li>
+              <li>Configure automated notifications to task owners via email/Teams at T-2 days and T-0</li>
+              <li>Define escalation rules and routing to Controller for unresolved critical path items</li>
+              <li>Deploy live close dashboard for CFO and Controller visibility of close status</li>
+              <li>Benchmark D+X days before and after to quantify close cycle improvement</li>
+            </ul>
+          </div>
+          <div class="uc-col">
+            <div class="uc-col-label">Business Impact</div>
+            <ul class="uc-col-list">
+              <li>Typical close cycle reduction of 2–4 business days in first year of deployment</li>
+              <li>100% task tracking replaces fragmented email/spreadsheet coordination</li>
+              <li>Earlier close enables earlier external reporting and board preparation</li>
+              <li>Controller and CFO gain real-time visibility instead of end-of-day status calls</li>
+              <li>Reduces close-related overtime and associated staff burnout during peak periods</li>
+            </ul>
+          </div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">Workflow Orchestration</span><span class="uc-tag">ERP Integration</span><span class="uc-tag">Close Dashboard</span><span class="uc-tag">Automated Notifications</span><span class="uc-tag">SLA Tracking</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 02: ACCOUNTING ── -->
+  <div id="domain-accounting" class="dd-chapter" data-domain="accounting">
+    <div class="deepdive-chapter-header">
+      <div class="chapter-num">02</div>
+      <div class="chapter-titles">
+        <div class="chapter-domain">Accounting &amp; Controllership</div>
+        <div class="chapter-subdesc">GL · Reconciliation · Journal Entries · Audit Readiness</div>
+      </div>
+      <div class="chapter-context">Controllership is where the highest-volume, lowest-variability tasks live — ideal for AI automation. Reconciliation agents and anomaly detection models deliver immediate cost savings and quality improvements with relatively low implementation risk.</div>
+    </div>
+    <div class="uc-wrapper">
+
+      <div class="uc-card" data-type="AI/ML">
+        <div class="uc-header"><div><div class="uc-num">02.01</div><div class="uc-title">Anomalous Journal Entry Detection</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div>
+        <div class="uc-body">
+          <div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">Unsupervised ML models — isolation forests, autoencoders, and one-class SVMs — are trained on the population of historical journal entries to learn what "normal" looks like across dimensions: posting time, amount distribution, account combinations, preparer identity, and approval patterns. The model then scores every new journal entry at posting time, flagging statistical outliers for Controller review before they become part of published financials. This catches both fraud and honest errors that traditional rule-based controls miss.</p></div>
+          <div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Extract 2–3 years of journal entry history from ERP with full metadata</li><li>Feature engineering: time-of-day, day-of-month, amount buckets, account pairing patterns</li><li>Train and tune anomaly detection models with false positive rate targets (aim for &lt;5% of entries flagged)</li><li>Build reviewer queue interface for Controller team with explain-ability on why entry was flagged</li><li>Integrate into ERP journal entry workflow as a pre-approval checkpoint</li><li>Track true positive rate monthly and retrain as accounting patterns evolve</li></ul></div>
+          <div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>100% of journal entries reviewed vs. statistical sample in traditional audit</li><li>Fraud detected at point of entry rather than after external audit finds it</li><li>Reduces restatement risk from accounting errors that slip through manual review</li><li>Provides auditors with documented evidence of continuous monitoring — often reduces audit fees</li><li>Creates defensible audit trail for SOX control testing purposes</li></ul></div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">Isolation Forest</span><span class="uc-tag">Autoencoder</span><span class="uc-tag">SOX</span><span class="uc-tag">Fraud Prevention</span><span class="uc-tag">ERP Integration</span><span class="uc-tag">Explainability</span></div>
+      </div>
+
+      <div class="uc-card" data-type="Agentic">
+        <div class="uc-header"><div><div class="uc-num">02.02</div><div class="uc-title">Automated Account Reconciliation Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div>
+        <div class="uc-body">
+          <div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An agentic pipeline ingests transaction data from bank statements, ERP general ledger, and sub-ledger systems (AR, AP, payroll, fixed assets). It performs multi-source matching using deterministic rules and fuzzy ML matching, automatically resolves breaks that match defined resolution patterns (timing differences, rounding, known intercompany items), and escalates unresolvable items to accountants with full supporting context pre-populated. Reconciliation status is tracked in real time on a Controller dashboard.</p></div>
+          <div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map all account types requiring reconciliation and current manual effort per account</li><li>Build data connectors to bank statement feeds, ERP, and key sub-ledgers</li><li>Implement deterministic matching rules for high-confidence auto-resolution patterns</li><li>Layer ML fuzzy matching for near-matches with confidence scoring</li><li>Build exception queue for accountants with pre-populated context and suggested resolution</li><li>Deploy Controller dashboard showing reconciliation status across all accounts in real time</li></ul></div>
+          <div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>70–85% of reconciliation items resolved automatically without human intervention</li><li>Accountant time refocused on genuinely complex exceptions requiring judgement</li><li>Reconciliation status visible in real time rather than daily/weekly summary reports</li><li>Consistency of matching logic eliminates preparer-dependent variation in outcomes</li><li>Audit-ready reconciliation documentation generated automatically each period</li></ul></div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">Multi-Source Matching</span><span class="uc-tag">Fuzzy Matching</span><span class="uc-tag">Bank Integration</span><span class="uc-tag">ERP</span><span class="uc-tag">Controller Dashboard</span></div>
+      </div>
+
+      <div class="uc-card" data-type="GenAI">
+        <div class="uc-header"><div><div class="uc-num">02.03</div><div class="uc-title">Intelligent GL Coding Assistant</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div>
+        <div class="uc-body">
+          <div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An LLM-powered coding engine reads invoice line-item descriptions, vendor names, and purchase order context to recommend the correct GL account, cost centre, project code, and tax treatment. The model is pre-trained on accounting taxonomy knowledge and fine-tuned on the organisation's historical coding decisions. A feedback loop captures every accountant override, continuously improving model accuracy. Designed to operate as a copilot (accountant sees and approves suggestion) or as an auto-coder for high-confidence classifications.</p></div>
+          <div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Export 1–2 years of invoice-to-GL mapping history as training data</li><li>Build LLM pipeline with GL code taxonomy as structured context</li><li>Implement confidence scoring: high-confidence → auto-code; low-confidence → present options to user</li><li>Create accountant review interface with one-click accept/override functionality</li><li>Capture overrides to build fine-tuning dataset for quarterly model updates</li><li>Track straight-through processing rate and accuracy metrics monthly</li></ul></div>
+          <div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>90%+ straight-through processing rate achievable within 6 months of deployment</li><li>Eliminates GL miscoding errors that require manual correction at period end</li><li>Consistent coding reduces inter-period comparability issues in management accounts</li><li>New staff onboarding accelerated — GL coding expertise no longer a bottleneck</li><li>Improves spend analytics data quality downstream</li></ul></div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">LLM</span><span class="uc-tag">Fine-Tuning</span><span class="uc-tag">GL Taxonomy</span><span class="uc-tag">Confidence Scoring</span><span class="uc-tag">Feedback Loop</span><span class="uc-tag">AP Integration</span></div>
+      </div>
+
+      <div class="uc-card" data-type="GenAI">
+        <div class="uc-header"><div><div class="uc-num">02.04</div><div class="uc-title">Audit Evidence Package Generator</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div>
+        <div class="uc-body">
+          <div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">When auditors issue their Prepared by Client (PBC) request list, an AI agent parses each request, searches across connected document stores (ERP, SharePoint, contract management, email archives), retrieves the most relevant supporting documentation, organises materials into a structured response package, applies consistent naming conventions, and generates explanatory cover memoranda contextualising each piece of evidence. Dramatically reduces the time finance teams spend assembling audit deliverables.</p></div>
+          <div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Index all financial document repositories into a unified search layer with access controls</li><li>Build PBC request parser to extract structured information needs from auditor lists</li><li>Implement semantic search to retrieve best-matching documents per request</li><li>Create package assembly workflow with consistent folder structure and naming</li><li>Generate AI-drafted cover memo templates for each response category</li><li>Build auditor portal for secure, controlled document handoff</li></ul></div>
+          <div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Audit preparation time reduced by 50–65% for finance team</li><li>Faster auditor access to evidence compresses external audit cycle timeline</li><li>Consistent package quality reduces auditor requests for additional information</li><li>Finance team capacity freed during high-pressure audit window for business-as-usual reporting</li><li>Document retrieval audit trail provides evidence of control environment quality</li></ul></div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">Document Search</span><span class="uc-tag">PBC Automation</span><span class="uc-tag">Semantic Search</span><span class="uc-tag">SharePoint Integration</span><span class="uc-tag">Audit Workflow</span></div>
+      </div>
+
+      <div class="uc-card" data-type="AI/ML">
+        <div class="uc-header"><div><div class="uc-num">02.05</div><div class="uc-title">Revenue Recognition Classifier</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div>
+        <div class="uc-body">
+          <div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An NLP/ML model trained on annotated contract data reads key contract clauses — performance obligations, variable consideration, contract modifications, licensing vs. service distinctions — and classifies the appropriate ASC 606 or IFRS 15 revenue recognition treatment. The model identifies contracts requiring specialist review versus those with high-confidence standard treatment, prioritising the accounting team's limited specialist capacity on genuine complexity rather than high-volume routine classification.</p></div>
+          <div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Annotate historical contracts with revenue recognition determinations as training data</li><li>Train contract NLP model on key clause extraction and classification</li><li>Define confidence threshold for auto-classification vs. specialist referral</li><li>Integrate into contract-to-revenue workflow at contract execution stage</li><li>Build explainability layer showing which clauses drove classification decision</li><li>Validate model quarterly against auditor and specialist review outcomes</li></ul></div>
+          <div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>80–90% of standard contracts classified automatically without specialist review</li><li>Specialist accountant time focused on the 10–20% of contracts with genuine complexity</li><li>Consistency of treatment eliminates variation between preparers and periods</li><li>Reduced restatement risk from revenue recognition misclassification</li><li>Faster contract-to-revenue booking cycle supports timely reporting</li></ul></div>
+        </div>
+        <div class="uc-footer-bar"><span class="uc-tag">NLP</span><span class="uc-tag">Contract Analysis</span><span class="uc-tag">ASC 606</span><span class="uc-tag">IFRS 15</span><span class="uc-tag">Explainability</span><span class="uc-tag">Annotation</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 03: TREASURY ── -->
+  <div id="domain-treasury" class="dd-chapter" data-domain="treasury">
+    <div class="deepdive-chapter-header">
+      <div class="chapter-num">03</div>
+      <div class="chapter-titles">
+        <div class="chapter-domain">Treasury &amp; Cash Management</div>
+        <div class="chapter-subdesc">Cash Forecasting · Liquidity · FX Risk · Working Capital</div>
+      </div>
+      <div class="chapter-context">Treasury AI delivers measurable P&amp;L impact through better cash positioning and hedging decisions. ML-based cash forecasting typically improves accuracy by 30–50%, directly reducing overdraft costs and optimising short-term investment yields.</div>
+    </div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">03.01</div><div class="uc-title">Daily Cash Flow Forecasting</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">ML models trained on AR aging schedules, AP payment terms, historical payment behaviour by customer and supplier, payroll cycles, and seasonal patterns produce daily cash flow forecasts at legal-entity and consolidated group level for a 13-week rolling horizon. Models incorporate payment propensity scoring — the probability a given invoice is paid on its due date versus late — and update daily as new payment events occur. Output feeds directly into the treasury management system for cash positioning decisions.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Extract 2+ years of AR/AP transaction history with payment timing data</li><li>Build customer-level and supplier-level payment propensity models</li><li>Develop daily cash position model combining inflow predictions, outflow schedules, and opening balances</li><li>Integrate with treasury management system for automated cash positioning recommendations</li><li>Dashboard showing 13-week cash waterfall by entity with confidence bands</li><li>Set up daily model update cadence as new payment events occur</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>30–50% improvement in forecast accuracy vs. manual treasury worksheet methods</li><li>Reduced overdraft facility usage through earlier identification of cash shortfalls</li><li>Optimal short-term investment of surplus cash that was previously left idle</li><li>Early warning of liquidity stress 4–8 weeks ahead vs. 1–2 weeks with manual methods</li><li>Supports proactive covenant monitoring and lender communication</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Payment Propensity</span><span class="uc-tag">13-Week Cash Flow</span><span class="uc-tag">TMS Integration</span><span class="uc-tag">AR/AP Data</span><span class="uc-tag">Liquidity Management</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">03.02</div><div class="uc-title">FX Exposure &amp; Hedging Optimiser</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A reinforcement learning or stochastic optimisation model takes the group's real-time FX exposure profile — net transactional and translational exposures by currency pair — and suggests an optimal hedging programme given the cost of available instruments (forwards, options, collars) and the board's stated risk tolerance parameters (earnings-at-risk, cash flow at risk). The model dynamically adjusts hedge recommendations as market rates, exposures, and instrument costs change in real time.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map all transactional and translational FX exposures by currency and time horizon</li><li>Source real-time market data feeds for spot rates, forward curves, and option premiums</li><li>Define risk tolerance parameters with CFO and Board: EaR limit, CaR limit, hedging cost budget</li><li>Build optimisation model to minimise P&L volatility within cost and risk constraints</li><li>Integrate with bank dealing platforms for straight-through hedge execution recommendations</li><li>Monthly reporting of hedge effectiveness vs. benchmark</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>10–25% reduction in FX-related P&L volatility vs. rule-based or intuition-driven hedging</li><li>Reduction in cost of hedging through optimal instrument selection and timing</li><li>Consistent policy application eliminates trader-judgement variation in hedge decisions</li><li>Hedge effectiveness documentation produced automatically for IFRS 9 hedge accounting</li><li>Enables CFO to have Board conversation grounded in quantified risk metrics</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">RL Optimisation</span><span class="uc-tag">FX Risk</span><span class="uc-tag">IFRS 9</span><span class="uc-tag">Market Data Feeds</span><span class="uc-tag">Hedge Effectiveness</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">03.03</div><div class="uc-title">Working Capital Optimisation Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An always-on agent monitors DSO, DPO, and DIO metrics at customer, supplier, and SKU granularity. It identifies accounts where payment patterns are deteriorating relative to historical norms and contract terms, automatically generates and sends personalised collection communications, escalates high-value accounts to the collections team with full context pre-populated, and recommends adjustments to supplier payment timing when cash headroom or yield optimisation opportunities arise.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Build real-time AR aging and payment behaviour monitoring layer over ERP data</li><li>Train customer segmentation model: payment reliability tiers by customer</li><li>Configure automated outreach templates calibrated to customer tier and invoice age</li><li>Build escalation workflow routing high-risk accounts to collections team with pre-filled context</li><li>Create supplier payment optimisation module: which invoices to pay early, on time, or extend</li><li>Deploy CFO working capital dashboard with DSO/DPO/DIO trend and forward projection</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>5–15 day DSO improvement typically achieved in first year — significant cash release</li><li>Reduction in bad debt write-offs through earlier intervention on deteriorating accounts</li><li>Collections team productivity improvement: focus on high-value exceptions, not low-value routine outreach</li><li>Supply chain relationship preservation through consistent, professional payment communication</li><li>Working capital improvement directly reduces revolving credit facility usage and associated costs</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">AR Monitoring</span><span class="uc-tag">Collections Automation</span><span class="uc-tag">DSO/DPO/DIO</span><span class="uc-tag">Customer Segmentation</span><span class="uc-tag">ERP Integration</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">03.04</div><div class="uc-title">Bank Covenant Monitoring &amp; Reporting</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An LLM-powered extraction system reads credit agreements and term sheets to extract covenant definitions — financial covenants (net leverage, interest coverage, minimum liquidity), reporting covenants, and event-of-default triggers — with precise calculation methodologies. It then calculates compliance ratios at each reporting period, compares against thresholds, generates compliance certificates in the required format, and issues tiered alerts (yellow/amber/red) as ratios approach breach thresholds.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Ingest all credit agreements into document store; extract covenant terms using LLM</li><li>Validate extracted definitions against treasury team's manual covenant schedules</li><li>Build automated calculation engine pulling financial data from ERP at period end</li><li>Configure alert thresholds: alert at 85% of covenant headroom, escalate at 95%</li><li>Generate compliance certificates in lender-specified format automatically</li><li>Build treasury dashboard showing covenant headroom trajectory under base/stress scenarios</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Eliminates manual covenant tracking spreadsheets and associated error risk</li><li>Early warning enables proactive lender dialogue before breach occurs</li><li>Covenant certificate preparation time reduced from 2–3 days to under 2 hours</li><li>Real-time headroom visibility supports M&A and capital allocation decisions</li><li>Scenario integration: model how proposed transactions affect covenant headroom</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Document Extraction</span><span class="uc-tag">Covenant Calculation</span><span class="uc-tag">Alert System</span><span class="uc-tag">Compliance Certificates</span><span class="uc-tag">TMS Integration</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">03.05</div><div class="uc-title">Intercompany Netting Optimiser</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">For organisations with significant intercompany trading activity, an optimisation model determines the most efficient netting arrangements across all currency pairs and legal entities — minimising the number, volume, and cost of cross-border settlement payments required. The model accounts for FX conversion costs, bank charges, settlement timing constraints, and regulatory restrictions by jurisdiction to identify the globally optimal netting sequence for each settlement cycle.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map all intercompany receivable and payable positions by entity and currency</li><li>Source bank charge schedules and FX transaction cost data for all operating currencies</li><li>Build mixed-integer optimisation model for settlement sequencing</li><li>Integrate with intercompany billing systems for automated position aggregation</li><li>Generate settlement instructions for treasury team approval before execution</li><li>Measure actual vs. unoptimised FX cost savings monthly</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>15–30% reduction in cross-border transaction costs for intercompany settlement</li><li>Reduction in number of individual FX transactions, simplifying treasury operations</li><li>Consistent optimisation approach replaces ad-hoc netting decisions made by individual treasury staff</li><li>Transfer pricing alignment: optimised netting ensures intercompany settlement timing matches TP policy</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Mixed-Integer Optimisation</span><span class="uc-tag">Intercompany Settlement</span><span class="uc-tag">FX Cost Reduction</span><span class="uc-tag">Multi-Entity</span></div></div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTERS 04-08: condensed but detailed ── -->
+
+  <div id="domain-ap" class="dd-chapter" data-domain="ap">
+    <div class="deepdive-chapter-header"><div class="chapter-num">04</div><div class="chapter-titles"><div class="chapter-domain">Accounts Payable &amp; Procure-to-Pay</div><div class="chapter-subdesc">Invoice Processing · Vendor Management · Spend Analytics · Compliance</div></div><div class="chapter-context">AP automation delivers some of the fastest, most measurable ROI in enterprise AI. Touchless invoice processing reduces cost-per-invoice from $12–18 to under $2, while duplicate prevention and spend intelligence unlock direct savings.</div></div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">04.01</div><div class="uc-title">End-to-End Touchless Invoice Processing Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An agentic pipeline manages the complete invoice lifecycle: ingestion from email, supplier portal, EDI, and PDF; intelligent data extraction using OCR and LLM; three-way PO/GR/invoice matching; GL and cost centre coding; automated approval routing for within-tolerance items; exception queue for items requiring human review; ERP posting; and payment scheduling. The system handles supplier communications for discrepancy resolution and maintains full audit trail of every decision point in the workflow.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Inventory all invoice ingestion channels and volumes by channel type</li><li>Deploy OCR + LLM extraction layer with confidence scoring per field</li><li>Configure three-way matching rules with tolerance bands by category</li><li>Build approval workflow routing engine with delegation matrices</li><li>Integrate ERP posting and payment scheduling modules</li><li>Set up exception management queue with SLA tracking for human review items</li><li>Measure touchless rate weekly; target 80%+ within 6 months</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Cost per invoice reduced from $12–18 to $1.50–3.00 — 80%+ cost reduction</li><li>Invoice processing cycle from 7–14 days to under 24 hours for auto-processed items</li><li>Early payment discount capture increases due to consistent payment timing</li><li>AP headcount redeployed from data entry to vendor relationship and exception management</li><li>Supplier satisfaction improvement from faster, more predictable payment process</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">OCR</span><span class="uc-tag">3-Way Matching</span><span class="uc-tag">ERP Posting</span><span class="uc-tag">Exception Management</span><span class="uc-tag">Supplier Portal</span><span class="uc-tag">EDI</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">04.02</div><div class="uc-title">Duplicate Payment Prevention</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A fuzzy-matching ML model identifies duplicate invoices despite surface-level differences: supplier name variants (Ltd vs. Limited, abbreviated vs. full), invoice number format variations, amount discrepancies within tolerance (e.g. rounded amounts), and date shifts. The model operates pre-payment, screening each payment run against the full history of processed invoices. It also runs retrospectively to identify previously made duplicate payments for recovery, which in many organisations represent 0.01–0.1% of total spend.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Extract full payment history as training data for duplicate pattern identification</li><li>Build entity resolution model for supplier name normalisation</li><li>Configure fuzzy matching across invoice number, amount, date, and vendor dimensions</li><li>Set match confidence thresholds for auto-reject vs. human review flagging</li><li>Deploy pre-payment screening checkpoint in payment run workflow</li><li>Run retrospective analysis to identify and recover past duplicate payments</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Prevention of duplicate payments typically recovers 0.01–0.1% of annual AP spend</li><li>For a $500M spend organisation, this equates to $50K–$500K in direct savings</li><li>Retrospective scan often recovers historical duplicates from prior periods</li><li>Reduces manual duplicate checking currently performed by AP staff in payment run review</li><li>Audit evidence of systematic duplicate prevention improves control environment assessment</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Fuzzy Matching</span><span class="uc-tag">Entity Resolution</span><span class="uc-tag">Payment Controls</span><span class="uc-tag">Retrospective Analysis</span><span class="uc-tag">Pre-Payment Screening</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">04.03</div><div class="uc-title">Vendor Contract Intelligence Platform</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A RAG-powered system ingests the entire vendor contract library, extracts and indexes key commercial terms — pricing schedules, volume tiers, MFN clauses, termination rights, auto-renewal dates, SLA penalties, and liability caps — and makes the library queryable in natural language. Procurement and finance teams can ask: "Which of our IT vendors have MFN clauses and when do they renew?", "What is our total committed spend under contracts expiring in the next 90 days?", "Do any contracts have price escalation clauses tied to CPI?"</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Digitise and centralise vendor contracts into a single document repository</li><li>Run LLM extraction pipeline over all contracts to populate structured metadata database</li><li>Build semantic search and NL query interface over contract metadata</li><li>Configure automated renewal and expiry alert workflows</li><li>Create spend commitment reporting module — total committed vs. actual spend</li><li>Train procurement team on query interface and alert management</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Prevention of unintended auto-renewals through systematic expiry tracking</li><li>MFN clause identification enables price benchmarking and renegotiation leverage</li><li>Committed spend visibility improves cash flow forecasting accuracy</li><li>Procurement cycle time reduced by eliminating manual contract review for routine queries</li><li>Legal spend reduced on external counsel for routine contract interpretation questions</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">RAG</span><span class="uc-tag">Contract Extraction</span><span class="uc-tag">NL Query</span><span class="uc-tag">Renewal Alerts</span><span class="uc-tag">MFN Clauses</span><span class="uc-tag">Committed Spend</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">04.04</div><div class="uc-title">Spend Classification &amp; Analytics</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An ML classification model maps unstructured spend descriptions, vendor names, and GL codes to a standardised procurement taxonomy (UNSPSC or custom hierarchy: IT Hardware, SaaS, Professional Services, Marketing, Travel, Facilities, etc.). With consistent taxonomy applied across 100% of spend, finance and procurement leaders gain granular visibility into where money is going, can benchmark against industry peers, identify consolidation opportunities, and make data-driven sourcing decisions.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define or adopt a spend taxonomy aligned to procurement category structure</li><li>Annotate a training dataset of invoices mapped to taxonomy categories</li><li>Train multi-class classifier with confidence scoring for uncertain cases</li><li>Deploy as real-time classification at invoice receipt or retrospectively over historical spend</li><li>Build spend analytics dashboard with drill-down by category, vendor, entity, and period</li><li>Integrate with sourcing decisions: flag categories with high fragmentation or above-market pricing</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>3–8% addressable savings identified through spend visibility and consolidation opportunities</li><li>Vendor rationalisation: identify 5–10 redundant suppliers in common categories</li><li>Category-level benchmarking enables informed sourcing conversations with preferred suppliers</li><li>Compliance visibility: identify maverick spend outside approved supplier lists</li><li>Improves budget owner accountability through accurate cost attribution</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">UNSPSC</span><span class="uc-tag">Classification</span><span class="uc-tag">Spend Analytics</span><span class="uc-tag">Vendor Rationalisation</span><span class="uc-tag">Benchmarking</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">04.05</div><div class="uc-title">Supplier Financial Risk Monitor</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An autonomous monitoring agent tracks defined critical and strategic suppliers across multiple real-time data sources: financial news sentiment, credit rating agency announcements, Companies House or equivalent filings, court records, and social media signals. When a supplier exhibits elevated risk signals — profit warnings, credit downgrade, key executive departure, litigation, or supply chain disruption — the agent generates a tiered alert (watch / concern / critical), summarises the evidence, and drafts a mitigation plan for procurement and finance review.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define critical supplier list and monitoring criteria with procurement team</li><li>Configure data source connectors: news APIs, credit rating feeds, public filings, social sentiment</li><li>Build risk scoring model weighting signals by severity and reliability</li><li>Define alert tiers and notification routing (procurement lead, CFO, legal)</li><li>Create standard mitigation plan templates by risk type (financial distress, single-source risk, reputational)</li><li>Review alert quality quarterly and tune signal weights</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Early warning of supplier distress enables proactive alternative sourcing — avoiding supply disruption</li><li>Procurement team monitors 200+ suppliers with the same effort as manually tracking 20</li><li>Supply chain risk becomes a measurable, managed metric rather than an unknown</li><li>Board-level reporting of supply chain risk concentration enabled</li><li>Avoidance of operational disruption from supplier failure: typical impact is 3–6x cost of monitoring</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">News Monitoring</span><span class="uc-tag">Credit Signals</span><span class="uc-tag">Risk Scoring</span><span class="uc-tag">Alert Workflow</span><span class="uc-tag">Mitigation Plans</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">04.06</div><div class="uc-title">Policy Compliance Checker</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A GenAI system validates purchase requisitions and payment requests in real time against the latest procurement policy — approved supplier lists, spend authority matrices, competitive tendering thresholds, restricted categories, and delegated authority limits. It flags policy violations with specific references to the breached policy clause, suggests compliant alternatives, and routes non-compliant requests through an exception approval workflow. Policy updates are reflected immediately across all validation checks without manual rule maintenance.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Ingest procurement policy documents as the authoritative policy knowledge base</li><li>Build requisition parsing layer to extract key dimensions: supplier, amount, category, requester</li><li>Implement policy validation against each dimension with specific clause citation</li><li>Configure exception workflow routing for policy breaches requiring approval</li><li>Build policy update pipeline so new policy versions automatically update validation logic</li><li>Produce monthly compliance analytics: violation rate by category, department, and policy clause</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Reduction in maverick spend: purchases outside approved channels typically represent 10–20% of spend</li><li>Policy violations caught pre-payment vs. during audit — prevents reputational and financial risk</li><li>Consistent policy application regardless of approver or geography</li><li>Procurement policy compliance becomes a measurable, trending metric for leadership</li><li>Audit comfort on procurement controls significantly improved</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Policy RAG</span><span class="uc-tag">Requisition Validation</span><span class="uc-tag">Compliance Analytics</span><span class="uc-tag">Exception Workflow</span><span class="uc-tag">Spend Authority</span></div></div>
+    </div>
+  </div>
+
+  <!-- CHAPTERS 05-08 with full deep dives -->
+  <div id="domain-tax" class="dd-chapter" data-domain="tax">
+    <div class="deepdive-chapter-header"><div class="chapter-num">05</div><div class="chapter-titles"><div class="chapter-domain">Tax &amp; Regulatory Compliance</div><div class="chapter-subdesc">Tax Provision · Transfer Pricing · VAT/GST · Regulatory Filings</div></div><div class="chapter-context">Tax is a domain where AI delivers both efficiency and accuracy gains simultaneously. Transfer pricing documentation — historically requiring months of specialist work — becomes a days-long agentic task. Regulatory filing errors, which carry significant penalty exposure, are substantially mitigated.</div></div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">05.01</div><div class="uc-title">Tax Research &amp; Ruling Assistant</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A retrieval-augmented generation system built over a curated knowledge base of tax legislation, IRS/ATO/HMRC rulings, case law, OECD guidance, and the organisation's own internal tax memos and prior determinations. Tax professionals can ask specific, complex questions and receive cited, well-reasoned answers in seconds rather than hours of manual research. The system acknowledges uncertainty, provides alternative interpretations where rulings are ambiguous, and always references primary source material.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Curate and ingest tax knowledge base: legislation, rulings, guidance, internal memos</li><li>Build RAG pipeline with jurisdiction-aware retrieval and citation generation</li><li>Implement uncertainty flagging for questions where law is unsettled or interpretive</li><li>Integrate internal tax memo archive for organisation-specific precedent retrieval</li><li>Create audit trail of all research queries and responses for documentation purposes</li><li>Quarterly knowledge base update process to incorporate new rulings and legislative changes</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Tax research time per question reduced from 2–4 hours to 10–20 minutes</li><li>Junior tax staff can handle more complex queries, reducing senior specialist bottlenecks</li><li>External counsel fees reduced on routine tax research questions</li><li>Consistent, documented research process reduces risk of overlooked relevant precedent</li><li>Accelerates tax provision and planning cycle times across reporting periods</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">RAG</span><span class="uc-tag">Tax Legislation</span><span class="uc-tag">Citation Generation</span><span class="uc-tag">Jurisdiction-Aware</span><span class="uc-tag">Knowledge Base</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">05.02</div><div class="uc-title">Transfer Pricing Documentation Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An agentic system retrieves intercompany transaction volumes and margins from ERP systems, searches public databases (Bureau van Dijk, Refinitiv) for comparables using the TNMM or CUP method as appropriate, performs the benchmarking analysis, documents the functional analysis by entity, and drafts OECD BEPS Action 13-compliant Master File and Local File packages. What previously required 3–6 months of specialist consulting engagement becomes a weeks-long process with specialist review at key decision points.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map intercompany transaction flows and identify documentation requirements by jurisdiction</li><li>Build ERP data extraction for intercompany volumes, margins, and entity financials</li><li>Integrate comparables database APIs for automated benchmarking search</li><li>Develop document assembly templates meeting OECD/local jurisdiction requirements</li><li>Build specialist review checkpoints for transfer pricing method selection and edge cases</li><li>Automate annual refresh: re-run benchmarking and update documentation for each fiscal year</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>TP documentation preparation time reduced by 60–75% vs. manual specialist approach</li><li>External consulting fees for TP documentation reduced significantly</li><li>Documentation quality improved: consistent methodology, complete comparative analysis</li><li>Annual refresh becomes a routine process rather than a costly annual project</li><li>Reduced audit adjustment risk from comprehensive, well-evidenced documentation</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">BEPS Action 13</span><span class="uc-tag">TNMM</span><span class="uc-tag">Comparables Search</span><span class="uc-tag">Master File</span><span class="uc-tag">Local File</span><span class="uc-tag">Bureau van Dijk</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">05.03</div><div class="uc-title">Tax Provision Automation</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">ML accelerates the tax provision process by automating the calculation of current and deferred tax across jurisdictions, identifying permanent and temporary difference movements, and flagging jurisdictions where effective tax rate assumptions have diverged materially from prior periods or from expected statutory rates. Anomalous ETR movements are surfaced proactively, ensuring tax specialists can investigate and explain before the provision is finalised.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Build automated data extraction from ERP statutory accounts by jurisdiction</li><li>Implement provision calculation engine applying jurisdiction-specific rates and rules</li><li>Train ETR anomaly detection model on historical provision data by jurisdiction</li><li>Create provision review dashboard showing current vs. prior period ETR by entity</li><li>Build deferred tax rollforward automation with automatic rate change adjustments</li><li>Integrate with GL posting workflow for provision journal entry generation</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Provision preparation cycle reduced from 10–15 days to 3–5 days</li><li>Automated ETR surveillance catches provision errors before they reach the financial statements</li><li>Consistent methodology across all jurisdictions — eliminates preparer variation</li><li>Tax team capacity released during close period for more strategic analysis</li><li>Supports earlier interim reporting and management accounts preparation</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">ETR Analysis</span><span class="uc-tag">Deferred Tax</span><span class="uc-tag">Jurisdiction Automation</span><span class="uc-tag">Anomaly Detection</span><span class="uc-tag">GL Integration</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">05.04</div><div class="uc-title">Regulatory Filing Drafting Assistant</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">GenAI drafts SEC or equivalent regulatory filings — 10-K narrative sections, MD&A, risk factors, and footnote disclosures — using structured financial data, prior period filings as style templates, and specific disclosure requirements encoded as prompts. The system produces a first draft that finance, legal, and IR teams refine and approve. For statutory accounts, similar logic applies, with AI populating standard note disclosures and directors' report sections from underlying financial data.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Ingest prior year filings as style and structure templates for the LLM</li><li>Build structured data feeds from ERP and consolidation system for financial inputs</li><li>Define disclosure requirements by section as explicit prompt constraints</li><li>Implement redline comparison to prior year to surface new disclosures required</li><li>Create multi-stakeholder review workflow with tracked changes integration</li><li>Final human sign-off by CFO and General Counsel before submission — non-negotiable</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>First draft preparation time reduced by 50–70% vs. manual drafting process</li><li>Consistency of disclosure language across all filings and reporting periods</li><li>More time for substantive review rather than initial drafting mechanics</li><li>Reduces external legal spend on initial filing drafts</li><li>Year-over-year comparison highlights disclosure gaps and required updates</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">SEC Filings</span><span class="uc-tag">MD&A</span><span class="uc-tag">10-K/10-Q</span><span class="uc-tag">Tracked Changes</span><span class="uc-tag">Disclosure Requirements</span><span class="uc-tag">Human Sign-off</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">05.05</div><div class="uc-title">Multi-Country VAT/GST Compliance Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">For organisations operating across multiple VAT/GST jurisdictions, an agent maintains an up-to-date rule set for each country (standard/reduced/zero rates, reverse charge rules, registration thresholds, filing deadlines), validates the VAT treatment applied to each transaction against the applicable rules, identifies misclassifications, prepares jurisdiction-level VAT return workings, reconciles to the GL, and in integrated markets submits electronically to the relevant tax authority via API.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map all VAT/GST jurisdictions of operation and current manual effort per jurisdiction</li><li>Build country-rule library with automated update feeds from tax authority announcements</li><li>Integrate ERP transaction data with jurisdiction classification engine</li><li>Build return preparation workflow by jurisdiction with GL reconciliation step</li><li>Configure electronic filing integrations for markets with mandated e-filing</li><li>Create exception queue for transactions requiring manual VAT treatment determination</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Compliance cost per jurisdiction reduced significantly — same agent handles 30+ countries</li><li>VAT penalty risk reduced through consistent treatment application and on-time filing</li><li>Misclassification detection prevents VAT inspectors identifying errors on audit</li><li>Finance resource released from routine VAT compliance administration</li><li>Scalable: adding new countries requires only rule configuration, not additional headcount</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Multi-Jurisdiction</span><span class="uc-tag">VAT/GST Rules</span><span class="uc-tag">e-Filing</span><span class="uc-tag">GL Reconciliation</span><span class="uc-tag">Country Rule Library</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">05.06</div><div class="uc-title">Pillar Two Global Minimum Tax Modelling</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">As OECD Pillar Two rules take effect across major jurisdictions, ML models calculate the effective tax rate for each constituent entity under GloBE rules, identify low-tax constituent entities triggering top-up tax obligations, and simulate the total incremental tax cost under current vs. alternative group structures. The model incorporates Safe Harbour elections and transitional rules, and updates calculations as legislative implementation across jurisdictions evolves.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map all group entities and their jurisdictions against Pillar Two implementation timelines</li><li>Build GloBE calculation engine for ETR determination at constituent entity level</li><li>Integrate financial data from consolidation system and ERP by entity</li><li>Implement Safe Harbour election assessment module</li><li>Build restructuring scenario modeller: "What is the Pillar Two impact of moving X entity to Y jurisdiction?"</li><li>Quarterly update cycle as new jurisdictions enact domestic minimum tax legislation</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Quantifies Pillar Two incremental tax cost — critical input for M&A and restructuring decisions</li><li>Proactive identification of top-up tax exposure before mandatory compliance date</li><li>Scenario modelling supports tax planning within new Pillar Two constraints</li><li>Reduces external advisory costs for Pillar Two impact assessment</li><li>Enables CFO to present Board with quantified Pillar Two exposure with confidence</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">GloBE Rules</span><span class="uc-tag">Pillar Two</span><span class="uc-tag">Safe Harbour</span><span class="uc-tag">ETR by Entity</span><span class="uc-tag">Restructuring Scenarios</span></div></div>
+    </div>
+  </div>
+
+  <div id="domain-risk" class="dd-chapter" data-domain="risk">
+    <div class="deepdive-chapter-header"><div class="chapter-num">06</div><div class="chapter-titles"><div class="chapter-domain">Risk Management &amp; Internal Audit</div><div class="chapter-subdesc">Control Testing · Fraud Detection · SOX · Risk Quantification</div></div><div class="chapter-context">Continuous control monitoring transforms audit from a periodic, sample-based process to always-on assurance. Organisations that implement AI-driven controls testing typically reduce audit fees by 10–20% while simultaneously improving control coverage from &lt;5% to 100% of transactions.</div></div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">06.01</div><div class="uc-title">Continuous Control Monitoring</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">ML monitors 100% of financial transactions in real time against a library of control tests: segregation of duties violations (same user creating and approving a payment), transactions exceeding individual approval authorities, journal entries posted in unusual timing windows, payments to non-approved vendors, and transactions in restricted GL accounts. Exceptions are scored by risk severity and routed to appropriate reviewers. This replaces periodic, sample-based testing with always-on assurance across the entire transaction population.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map existing SOX/internal control library to automated test specifications</li><li>Extract user access and authorisation matrix from ERP/IAM systems for SOD testing</li><li>Build real-time transaction monitoring engine with configurable control tests</li><li>Implement risk severity scoring for exceptions: critical, high, medium, low</li><li>Build reviewer queue with investigation workflow and remediation tracking</li><li>Generate monthly control performance dashboard for CFO, Controller, and audit committee</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Control coverage from &lt;5% sample to 100% of transactions</li><li>Fraud and errors detected in days rather than months later at audit</li><li>External audit reliance on continuous monitoring evidence typically reduces audit fee 10–20%</li><li>SOX testing cycle time dramatically reduced — shift from annual to ongoing</li><li>Audit committee confidence in control environment substantially increased</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">SOX Controls</span><span class="uc-tag">SOD Testing</span><span class="uc-tag">Real-Time Monitoring</span><span class="uc-tag">Risk Scoring</span><span class="uc-tag">100% Coverage</span><span class="uc-tag">ERP Integration</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">06.02</div><div class="uc-title">Internal Audit Planning &amp; Execution Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An intelligent agent manages the internal audit lifecycle: it maintains and risk-scores the audit universe using financial materiality, control failure history, regulatory exposure, and business volatility signals; dynamically reprioritises the annual audit plan as risk profiles change; auto-drafts audit programmes for approved engagements from a library of tested procedures; tracks fieldwork completion; manages finding drafting and management response collection; and monitors remediation commitments through to verified closure.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Digitise the audit universe into a structured database with risk attributes per audit entity</li><li>Build risk scoring model incorporating financial, operational, and control risk factors</li><li>Develop audit programme library: pre-built procedures for each audit entity type</li><li>Implement fieldwork tracking and exception documentation workflow</li><li>Build finding management module: draft, response, remediation commitment, validation</li><li>Create audit committee reporting pack generation from live audit status data</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Risk-based planning ensures highest-risk areas receive audit attention, not just traditionally audited areas</li><li>Audit programme preparation time reduced by 40–60% through template library automation</li><li>Finding remediation tracking eliminates manual chasing — oversight is systematic and documented</li><li>Audit committee can see live audit plan status and risk profile at any time</li><li>Chief Audit Executive can manage larger audit portfolio with same team through AI leverage</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Risk Scoring</span><span class="uc-tag">Audit Universe</span><span class="uc-tag">Programme Library</span><span class="uc-tag">Finding Management</span><span class="uc-tag">Remediation Tracking</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">06.03</div><div class="uc-title">Employee Expense Fraud Detection</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">ML reviews 100% of employee expense claims against a multi-dimensional anomaly model: duplicate receipts submitted across multiple claims, out-of-policy spending categories, amounts suspiciously close to policy thresholds (e.g. just under the receipt-required limit), merchants inconsistent with business purpose stated, claims on weekends or public holidays, and peer-comparison outliers (employees spending significantly above peers in same role and location). High-risk items are queued for HR/finance review before reimbursement.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Integrate with expense management platform (Concur, Expensify, Workday) via API</li><li>Build anomaly scoring model trained on historical approved and flagged expense data</li><li>Configure policy rules: category limits, merchant categories, documentation requirements</li><li>Implement peer-comparison outlier detection by role, location, and travel pattern</li><li>Build reviewer queue for HR/finance with risk score and specific flags explained</li><li>Track outcome of reviews: confirmed fraud, policy breach, or false positive — for model refinement</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Detection of 2–5x more policy violations vs. manual sample-based review</li><li>Employee deterrent effect: visible AI monitoring reduces intentional fraud incidence</li><li>Policy violations caught prevent audit findings and associated reputational risk</li><li>AP audit team capacity freed from manual expense claim review to exception investigation</li><li>Consistent policy application eliminates favoured treatment for senior employee expense claims</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Anomaly Detection</span><span class="uc-tag">Peer Comparison</span><span class="uc-tag">Policy Rules</span><span class="uc-tag">Concur Integration</span><span class="uc-tag">Receipt Validation</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">06.04</div><div class="uc-title">Executive Risk Briefing Synthesiser</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">GenAI synthesises structured risk data from multiple sources — risk register updates, control failure logs, internal audit findings, regulatory correspondence, external threat intelligence, and insurance renewal submissions — into a coherent executive and board-level risk report. The system generates heat maps, trend commentary, emerging risk identification, and prioritised management action recommendations, drafted in language appropriate for the risk committee and audit committee audience.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Integrate risk register, audit management system, and control monitoring platform as data inputs</li><li>Develop standardised risk report template aligned to audit committee expectations</li><li>Build heat map and trend visualisation generation pipeline</li><li>Configure executive summary generation with top 5 risk narrative</li><li>Implement management action tracking module for prior period recommendations</li><li>Validate first 3 cycles with CRO/CAE before reducing manual preparation involvement</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Risk report preparation time reduced from 3–5 days to under 1 day</li><li>Consistent format and completeness across all reporting periods</li><li>Risk team capacity shifted from report production to risk analysis and mitigation</li><li>Board and audit committee receive richer, more data-driven risk information</li><li>Cross-source synthesis identifies risk pattern connections that manual review misses</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Risk Register</span><span class="uc-tag">Synthesis</span><span class="uc-tag">Heat Maps</span><span class="uc-tag">Audit Committee</span><span class="uc-tag">Trend Analysis</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">06.05</div><div class="uc-title">B2B Credit Risk Scoring</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An ML credit scoring model assesses the creditworthiness of business customers using a combination of financial statement analysis, payment behavioural history with the organisation, credit bureau data, industry-level risk signals, and alternative data (e.g. Companies House filing timeliness, director tenure patterns). Scores update dynamically as new data arrives, enabling real-time credit limit adjustments rather than annual static credit reviews that miss deteriorating customers.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define credit decision workflow: onboarding credit limits, ongoing monitoring, collections trigger points</li><li>Integrate internal payment history, CRM data, and external credit bureau APIs</li><li>Train credit scoring model with historical bad debt outcomes as labels</li><li>Build dynamic credit limit engine with automatic adjustment triggers</li><li>Configure collections priority queue: rank outstanding AR by credit risk score</li><li>Implement IFRS 9 expected credit loss modelling as downstream output</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Bad debt losses reduced 15–30% through earlier identification and action on deteriorating accounts</li><li>Credit limit optimisation: reduce bad debt exposure on high-risk accounts while freeing limits for low-risk</li><li>IFRS 9 ECL calculation automated and more accurate with ML-based default probability</li><li>Collections team productivity improved: focus on highest-risk receivables</li><li>Onboarding decision cycle accelerated for new business credit decisions</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Credit Scoring</span><span class="uc-tag">IFRS 9 ECL</span><span class="uc-tag">Dynamic Limits</span><span class="uc-tag">Bureau Integration</span><span class="uc-tag">Collections Prioritisation</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">06.06</div><div class="uc-title">Regulatory Change Management Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An agent monitors regulatory publication feeds from relevant authorities (SEC, FASB, IASB, ASIC, APRA, HMRC, FCA), extracts new rules and amendments, assesses materiality for the organisation, maps impacts to affected internal policies, controls, and accounting treatments, and initiates remediation workflow tasks with assigned owners and implementation deadlines. Finance and compliance teams are notified with a synthesised briefing, not a raw regulatory document to parse manually.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Configure regulatory feed monitoring for all relevant authorities and publication types</li><li>Build materiality assessment model: does this rule affect our business? To what extent?</li><li>Maintain policy and control library mapped to regulatory requirements</li><li>Build impact mapping engine: regulation change → affected policies/controls/disclosures</li><li>Implement remediation workflow creation with owner assignment and deadline tracking</li><li>Monthly regulatory horizon briefing generated automatically for CFO and legal team</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>No regulatory change missed due to monitoring fatigue or volume of publications</li><li>Implementation timelines respected: proactive action vs. reactive scramble at effective date</li><li>Compliance team capacity freed from manual regulatory monitoring to implementation and advisory work</li><li>Regulatory briefings available for CFO and legal without specialist interpretation bottleneck</li><li>Audit trail of regulatory change awareness supports evidencing compliance posture</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Regulatory Monitoring</span><span class="uc-tag">Impact Mapping</span><span class="uc-tag">Policy Library</span><span class="uc-tag">Remediation Workflow</span><span class="uc-tag">FASB / IASB / ASIC</span></div></div>
+    </div>
+  </div>
+
+  <div id="domain-ir" class="dd-chapter" data-domain="ir">
+    <div class="deepdive-chapter-header"><div class="chapter-num">07</div><div class="chapter-titles"><div class="chapter-domain">Investor Relations &amp; External Reporting</div><div class="chapter-subdesc">Earnings Preparation · ESG · Analyst Management · Disclosures</div></div><div class="chapter-context">IR teams face growing demands — from quarterly earnings cycles to mandatory ESG frameworks to activist engagement — with largely static headcount. AI provides the leverage to meet expanding obligations without proportional cost growth, while improving the quality of investor interactions.</div></div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">07.01</div><div class="uc-title">Earnings Call Preparation Suite</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An AI system analyses sell-side analyst models, prior earnings call transcripts, consensus estimates, recent investor feedback, and current quarter results to: (1) identify the 15–20 questions most likely to be asked by analysts on the upcoming call, ranked by probability; (2) draft CFO and CEO prepared remarks including financial commentary, strategic narrative, and guidance language; and (3) stress-test proposed messaging against consensus positioning and peer disclosures to identify potential investor concerns before the call.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Ingest historical earnings call transcripts and Q&A question categorisation</li><li>Integrate sell-side analyst model consensus data (FactSet/Bloomberg)</li><li>Build Q&A prediction model trained on question patterns by analyst, sector, and result type</li><li>Develop prepared remarks template calibrated to company communication style</li><li>Build consensus variance analysis: where do our results differ from expectations and by how much?</li><li>Create IR preparation workflow: AI drafts → management review → legal review → CFO finalises</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Earnings preparation time for IR and finance team reduced by 40–60%</li><li>Improved call performance: CFO arrives with prepared, rehearsed responses to highest-probability questions</li><li>Reduction in negative market surprises through systematic consensus variance analysis pre-call</li><li>Consistency of messaging: AI drafts aligned with investor day commitments and prior guidance</li><li>Smaller IR teams can support the same quality of investor engagement as larger teams</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Transcript Analysis</span><span class="uc-tag">Consensus Data</span><span class="uc-tag">Q&A Prediction</span><span class="uc-tag">FactSet/Bloomberg</span><span class="uc-tag">Guidance Language</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">07.02</div><div class="uc-title">ESG Data Collection &amp; Reporting</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An AI system aggregates ESG metrics from disparate internal sources — energy consumption from facilities management, headcount and diversity data from HR, supply chain emissions from procurement, governance data from legal and company secretary — and maps collected data against required disclosure frameworks (GRI Standards, SASB, TCFD, CSRD, ISSB). It identifies data gaps requiring remediation, calculates derived metrics (intensity ratios, year-on-year changes), and drafts structured sustainability report sections.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Map required ESG disclosures by framework to internal data owners and sources</li><li>Build data collection pipelines from HR, facilities, procurement, and operations systems</li><li>Implement framework mapping engine: internal data → GRI/SASB/TCFD/CSRD metrics</li><li>Build data quality monitoring: completeness, consistency, year-on-year plausibility checks</li><li>Create report section drafting module using narrative templates per framework</li><li>Implement assurance-readiness documentation for external ESG assurance providers</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>ESG data collection cycle reduced from months to weeks as reporting deadlines approach</li><li>Framework compliance ensured: less risk of material omission from rapidly evolving requirements</li><li>Sustainability team capacity freed from data collection drudgery to materiality analysis and strategy</li><li>Supports mandatory CSRD and ISSB compliance as regulatory requirements expand</li><li>Consistent, auditable ESG data trail supports external assurance requirements</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">GRI/SASB/TCFD</span><span class="uc-tag">CSRD</span><span class="uc-tag">ISSB</span><span class="uc-tag">Data Aggregation</span><span class="uc-tag">Assurance-Ready</span><span class="uc-tag">Intensity Metrics</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">07.03</div><div class="uc-title">Analyst Sentiment &amp; Consensus Tracking</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">NLP models continuously monitor sell-side analyst research notes, financial media coverage, investor social platforms, and earnings call question tone to track sentiment trajectories on the company, sector, and key financial metrics. The system surfaces statistically significant sentiment shifts, identifies the specific analyst, journalist, or investor community driving narrative changes, and alerts the IR team with synthesised briefings enabling proactive communication responses before sentiment shifts manifest in share price movements.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Configure data feeds: analyst research APIs, financial news aggregators, investor forums</li><li>Train sector-specific sentiment NLP model tuned to financial language and tone</li><li>Build sentiment time-series dashboard by analyst, media outlet, and topic</li><li>Configure alert system for statistically significant sentiment moves above threshold</li><li>Build topic modelling layer to identify which specific metrics or issues are driving sentiment</li><li>Integrate with IR CRM for proactive analyst outreach logging</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>IR team identifies narrative concerns 2–4 weeks earlier, enabling proactive response</li><li>Analyst coverage monitored comprehensively — no research note missed due to volume</li><li>Investor communications strategy informed by data rather than relationship manager intuition</li><li>Post-results sentiment analysis provides objective measure of message reception quality</li><li>Activist early-warning signals identified from unusual sentiment pattern changes</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">NLP Sentiment</span><span class="uc-tag">Analyst Research</span><span class="uc-tag">Topic Modelling</span><span class="uc-tag">Financial Media</span><span class="uc-tag">Alert System</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">07.04</div><div class="uc-title">Disclosure Consistency Verification Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">Before any external filing or investor communication, an agent systematically cross-references all disclosure documents — the earnings press release, annual report, investor presentation, analyst day materials, and corporate website — extracting all financial figures, KPI definitions, forward-looking statements, and key claims, and verifying numerical and definitional consistency across every document. Contradictions, rounding inconsistencies, and definition changes vs. prior period disclosures are all flagged with precise source references.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Build document ingestion pipeline capable of processing PDF, Word, PowerPoint, and HTML</li><li>Implement financial figure extraction and cross-document matching engine</li><li>Build KPI definition tracker: flag if a metric definition has changed vs. prior period disclosure</li><li>Configure rounding consistency checks across all disclosed figures</li><li>Generate discrepancy report: document A states X, document B states Y — here is the difference</li><li>Integrate into pre-publication approval workflow — no document filed without agent sign-off</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Prevention of disclosure inconsistencies that trigger SEC comments or investor questions</li><li>KPI definition drift identified — important as complexity of non-GAAP disclosures grows</li><li>Reputational risk from numerical errors in investor materials essentially eliminated</li><li>Legal review time reduced: lawyers can focus on substance rather than numerical checking</li><li>Evidence of systematic pre-filing review process strengthens disclosure controls narrative</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Cross-Document Verification</span><span class="uc-tag">Figure Extraction</span><span class="uc-tag">KPI Consistency</span><span class="uc-tag">Pre-Filing QA</span><span class="uc-tag">SEC Comment Prevention</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">07.05</div><div class="uc-title">Capital Markets Narrative Intelligence</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An AI intelligence system continuously monitors competitor earnings releases, investor day transcripts, analyst day presentations, activist shareholder 13D filings, and proxy advisory firm publications. It synthesises competitive benchmarks — margin positioning, capital allocation messaging, ESG commitments, guidance philosophy — and produces periodic intelligence briefings for the CFO and Board ahead of investor-facing events, enabling more informed and strategically positioned investor communications.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define peer group and monitoring universe: direct peers, aspirational peers, sector leaders</li><li>Configure data feeds: earnings transcript APIs, SEC EDGAR, investor relations websites</li><li>Build comparative metrics extraction: margin, growth rates, capital returns, valuation KPIs</li><li>Develop narrative extraction: capital allocation messaging, strategic priorities, guidance tone</li><li>Create quarterly intelligence briefing template with peer positioning visualisations</li><li>Integrate activist monitoring: screen 13D, 13G filings for peer and adjacent companies</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>CFO arrives at investor meetings with current, comprehensive competitive context</li><li>Peer messaging compared systematically — identifies narrative positioning opportunities</li><li>Activist early-warning through adjacent company 13D monitoring</li><li>Board conversations grounded in competitive data rather than anecdote</li><li>IR strategy development informed by systematic rather than selective peer analysis</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Peer Monitoring</span><span class="uc-tag">EDGAR</span><span class="uc-tag">13D/13G Tracking</span><span class="uc-tag">Activist Defence</span><span class="uc-tag">Competitive Benchmarks</span></div></div>
+    </div>
+  </div>
+
+  <div id="domain-ma" class="dd-chapter" data-domain="ma">
+    <div class="deepdive-chapter-header"><div class="chapter-num">08</div><div class="chapter-titles"><div class="chapter-domain">Strategic Finance &amp; M&amp;A</div><div class="chapter-subdesc">Due Diligence · Valuation · Capital Allocation · Post-Merger Integration</div></div><div class="chapter-context">M&A is the highest-stakes domain in finance — and one of the most information-intensive. Agentic due diligence systems can compress a 6-week process into days. Capital allocation optimisation ensures that excess capital is deployed with analytical rigour rather than political compromise.</div></div>
+    <div class="uc-wrapper">
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">08.01</div><div class="uc-title">M&amp;A Due Diligence Agent</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An agentic AI system ingests the virtual data room — financial statements, contracts, employee agreements, IP schedules, litigation records, regulatory filings, and management presentations — and autonomously extracts key facts, cross-references representations and warranties against underlying evidence, identifies material inconsistencies and red flags, quantifies financial adjustments to management accounts, and produces a structured due diligence report organised by workstream (financial, commercial, legal, tax, HR). What previously required 4–6 weeks of advisor time is completed in days.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Configure VDR integration for bulk document ingestion and classification by type</li><li>Build financial statement extraction and normalisation pipeline for multi-year P&L and balance sheet</li><li>Implement representation cross-checking engine: claim in IM vs. supporting evidence in VDR</li><li>Build red flag identification model trained on common due diligence issues by deal type</li><li>Create structured report assembly with workstream organisation and risk rating</li><li>Define specialist review checkpoints for high-materiality findings before report finalisation</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Due diligence cycle compressed from 4–6 weeks to 5–10 days</li><li>Coverage of 100% of VDR documents vs. selective sampling in traditional process</li><li>External advisor fees substantially reduced — AI handles initial extraction and synthesis</li><li>Higher-quality findings: pattern recognition across thousands of documents simultaneously</li><li>Faster close enables competitive advantage in auction processes where speed matters</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">VDR Integration</span><span class="uc-tag">Document Extraction</span><span class="uc-tag">Rep &amp; Warranty</span><span class="uc-tag">Red Flag Detection</span><span class="uc-tag">Financial Normalisation</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">08.02</div><div class="uc-title">Valuation Model Q&amp;A Copilot</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An LLM that has been provided with complete access to a DCF, LBO, or merger model — including all formulas, assumptions, and scenario structures — acts as an interactive Q&A interface for the CFO, deal team, and board. Users can ask: "What is the IRR sensitivity to a 1x turn of entry EBITDA?", "At what revenue growth rate does the equity story break?", "How does the model change if we assume 6 months of integration costs?" The system recalculates instantly and provides plain-English interpretation of results.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Build model ingestion layer that parses Excel or Python model structure into LLM context</li><li>Implement parameterised calculation engine that recalculates model on assumption change</li><li>Develop sensitivity analysis auto-generation capability: tornado charts, scenario tables</li><li>Create natural language result interpretation templates for common valuation outputs</li><li>Implement access-controlled deployment for deal team and approved senior management</li><li>Maintain model version control and audit log of all queries and outputs</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Board and deal committee can explore model sensitivity without financial modelling skills</li><li>CFO can answer investor and buyer questions in real time without analyst intermediary</li><li>Exploration of 50+ scenarios becomes practical vs. 3–5 under manual approach</li><li>Deal team efficiency: no waiting for analyst to rerun model and prepare presentation</li><li>Investment case stress testing becomes more rigorous through broader scenario exploration</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Model Parsing</span><span class="uc-tag">DCF/LBO</span><span class="uc-tag">Sensitivity Analysis</span><span class="uc-tag">NL Interface</span><span class="uc-tag">Scenario Exploration</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">08.03</div><div class="uc-title">Capital Allocation Optimisation</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A portfolio optimisation model ingests the full universe of capital deployment options — organic growth projects ranked by NPV/IRR, potential acquisition targets with modelled returns, share buyback programmes with return analysis, debt repayment with interest saving quantification — and optimises the capital allocation mix to maximise risk-adjusted return within defined constraints (balance sheet targets, liquidity minimums, board-approved risk tolerance). The model updates dynamically as new investment opportunities emerge and market conditions change.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Standardise investment case format across organic projects, acquisitions, and financial transactions</li><li>Build risk-adjusted return scoring model with peer-benchmarked hurdle rates by category</li><li>Define portfolio constraints: leverage targets, liquidity minimum, geographic concentration limits</li><li>Implement optimisation engine: which combination of opportunities maximises returns within constraints?</li><li>Build CFO capital allocation dashboard showing current portfolio, available options, and optimal mix</li><li>Quarterly refresh as new opportunities enter and existing investments deliver or underperform</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Capital allocation decisions elevated from intuition/politics to data-driven rigour</li><li>Identification of suboptimal capital uses that could be redirected to higher-return opportunities</li><li>Board capital allocation discussions anchored to quantified risk-return analysis</li><li>Returns-based portfolio management approach imported from private equity into corporate finance</li><li>Improves ROIC trajectory — the single most watched metric by sophisticated investors</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Portfolio Optimisation</span><span class="uc-tag">ROIC</span><span class="uc-tag">NPV/IRR Ranking</span><span class="uc-tag">Constraint Modelling</span><span class="uc-tag">Capital Allocation</span></div></div>
+
+      <div class="uc-card" data-type="GenAI"><div class="uc-header"><div><div class="uc-num">08.04</div><div class="uc-title">Competitive Financial Benchmarking</div></div><div class="uc-type-block"><span class="uc-chip chip-genai">Gen AI</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An AI system systematically monitors competitor earnings releases, SEC/ASIC/regulatory filings, investor presentations, and capital markets communications for a defined peer group. It extracts and normalises key financial metrics — gross margin, EBITDA margin, R&D intensity, capex as % of revenue, cash conversion, capital returns — applying consistent definitions across peers to produce like-for-like benchmarks. Periodic intelligence reports surface where the company is leading, lagging, or diverging from peer trajectories.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define peer group universe with CFO: direct competitors, sector leaders, aspirational benchmarks</li><li>Configure earnings and filing monitoring for all peer companies</li><li>Build normalised metric extraction with consistent definition mapping across peers</li><li>Develop benchmarking report template: company vs. peer median/quartile positioning</li><li>Flag significant peer developments: guidance changes, margin inflection, capital allocation shifts</li><li>Integrate with board strategy review calendar for quarterly competitive positioning update</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Strategy and planning discussions grounded in current, comprehensive competitive data</li><li>Early identification of peer margin expansion or contraction signals competitive threat or opportunity</li><li>Board receives systematic competitive benchmarking rather than selective management-chosen comparisons</li><li>Investor messaging calibrated to realistic peer positioning rather than aspirational self-comparison</li><li>Identifies best-practice operational and capital allocation approaches from leading peers</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Peer Monitoring</span><span class="uc-tag">Metric Normalisation</span><span class="uc-tag">Benchmarking</span><span class="uc-tag">SEC EDGAR</span><span class="uc-tag">Quarterly Reporting</span></div></div>
+
+      <div class="uc-card" data-type="Agentic"><div class="uc-header"><div><div class="uc-num">08.05</div><div class="uc-title">Post-Merger Integration Tracker</div></div><div class="uc-type-block"><span class="uc-chip chip-agentic">Agentic</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">A post-merger integration agent tracks delivery of the synergy investment thesis — cost synergies, revenue synergies, and one-time integration costs — against the deal model commitments. It monitors integration workstream milestones across HR, IT, finance, operations, and commercial, flags at-risk items with root-cause analysis, tracks run-rate synergy realisation in the P&L, and generates weekly PMI status reports for the integration committee and board. Synergy realisation versus the deal model drives accountability throughout the integration period.</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Digitise deal model synergy commitments into structured database with owner and timeline per item</li><li>Build integration workstream milestone tracking across all functional areas</li><li>Connect to financial reporting: track run-rate synergy realisation in actuals each period</li><li>Implement risk flagging: milestones overdue, synergy delivery below trajectory, cost overruns</li><li>Build automated weekly PMI status report generation for integration committee</li><li>Create synergy realisation dashboard for CFO showing deal thesis vs. actual delivery</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Deal investment thesis tracked systematically — no synergy commitment slips through the cracks</li><li>Early identification of at-risk synergies enables corrective action before miss becomes material</li><li>Integration committee meetings grounded in data rather than subjective workstream updates</li><li>CFO can report synergy delivery to investors with confidence and specificity</li><li>Accountability culture established: individual synergy owners tracked against commitments</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">Synergy Tracking</span><span class="uc-tag">PMI Dashboard</span><span class="uc-tag">Deal Model</span><span class="uc-tag">Workstream Monitoring</span><span class="uc-tag">Integration Committee</span></div></div>
+
+      <div class="uc-card" data-type="AI/ML"><div class="uc-header"><div><div class="uc-num">08.06</div><div class="uc-title">M&amp;A Target Identification &amp; Screening</div></div><div class="uc-type-block"><span class="uc-chip chip-ai">AI / ML</span><div class="uc-impact"><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot on"></div><div class="uc-impact-dot"></div></div></div></div><div class="uc-body"><div class="uc-col"><div class="uc-col-label">Description</div><p class="uc-col-text">An ML-powered screening system searches the market — using public filings, commercial databases, news signals, patent data, and employment trend data — to identify acquisition targets matching the strategic acquisition criteria defined by the Board. It scores each candidate on financial fit (revenue size, margin profile, growth rate), strategic fit (technology capability, geographic coverage, customer overlap), and acquisition readiness signals (ownership structure, funding needs, founder age, management transitions).</p></div><div class="uc-col"><div class="uc-col-label">Implementation Pathway</div><ul class="uc-col-list"><li>Define acquisition criteria with Board and CEO: size, sector, geography, capability, financial thresholds</li><li>Build data ingestion from commercial databases (PitchBook, Refinitiv, Bureau van Dijk)</li><li>Train scoring model on historical successful and unsuccessful acquisitions as calibration data</li><li>Build continuous monitoring pipeline: flag new targets meeting criteria as they emerge</li><li>Create prioritised pipeline dashboard with score breakdown per candidate</li><li>Integrate with Corporate Development workflow for outreach and relationship tracking</li></ul></div><div class="uc-col"><div class="uc-col-label">Business Impact</div><ul class="uc-col-list"><li>Universe of potential targets expanded from 20–30 known to 200+ systematically screened</li><li>Proactive identification of targets before they run a sale process — enabling proprietary approach</li><li>Consistent, criteria-driven screening eliminates relationship-network bias in target selection</li><li>Corporate Development time focused on highest-scoring prospects rather than broad market scanning</li><li>Pipeline reporting to Board enabled with data-driven prioritisation rationale</li></ul></div></div><div class="uc-footer-bar"><span class="uc-tag">PitchBook/Refinitiv</span><span class="uc-tag">Scoring Model</span><span class="uc-tag">Pipeline Management</span><span class="uc-tag">Strategic Fit</span><span class="uc-tag">Acquisition Readiness</span></div></div>
+    </div>
+  </div>
+
+</div><!-- /deepdive -->
+
+<!-- ══════════════════════════════════════════
+  FOOTER
+══════════════════════════════════════════ -->
+<footer class="page-footer">
+  <div class="pf-quote">"AI does not replace finance judgment — it creates the conditions in which judgment can be applied to what truly matters."</div>
+  <div class="pf-divider"></div>
+  <div class="pf-right">
+    <p style="margin-top:8px">Confidential &nbsp;·&nbsp; Executive Review Only</p>
+    <p>2026 &nbsp;·&nbsp; <a href="https://h2o.ai" style="color:rgba(255,208,0,0.7);text-decoration:none;font-weight:500;">h2o.ai</a></p>
+  </div>
+</footer>
+
+<script>
+let currentFilter = 'all';
+
+function applyFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.snav-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Filter landscape cards
+  document.querySelectorAll('.ov-card').forEach(card => {
+    const t = card.dataset.type;
+    const show = type === 'all' || t === type;
+    card.classList.toggle('hidden', !show);
+  });
+
+  // Filter deep dive cards
+  document.querySelectorAll('.uc-card').forEach(card => {
+    const t = card.dataset.type;
+    const show = type === 'all' || t === type;
+    card.style.display = show ? '' : 'none';
+  });
+
+  // Hide empty domain blocks in landscape
+  document.querySelectorAll('.domain-block').forEach(block => {
+    const visible = block.querySelectorAll('.ov-card:not(.hidden)').length;
+    block.style.display = visible ? '' : 'none';
+  });
+
+  // Hide empty chapters in deepdive
+  document.querySelectorAll('.dd-chapter').forEach(ch => {
+    const visible = Array.from(ch.querySelectorAll('.uc-card')).filter(c => c.style.display !== 'none').length;
+    ch.style.display = visible ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

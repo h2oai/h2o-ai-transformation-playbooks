@@ -129,7 +129,7 @@ export default function Landing({ onSelect }) {
 
         {/* Cards Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-0"
           style={{
             borderTop: "1px solid rgba(255,208,0,0.22)",
             borderBottom: "1px solid rgba(255,208,0,0.22)",
@@ -138,12 +138,12 @@ export default function Landing({ onSelect }) {
           initial="hidden"
           animate="show"
         >
-          {reports.slice(0, 5).map((report, i) => (
+          {reports.slice(0, 6).map((report, i) => (
             <motion.div
               key={report.id}
               variants={item}
               style={{
-                borderRight: i < 4 ? "1px solid rgba(255,208,0,0.12)" : "none",
+                borderRight: i < 5 ? "1px solid rgba(255,208,0,0.12)" : "none",
               }}
             >
               <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={i % 2 === 0} />
@@ -160,7 +160,7 @@ export default function Landing({ onSelect }) {
           initial="hidden"
           animate="show"
         >
-          {reports.slice(5, 10).map((report, i) => (
+          {reports.slice(6, 11).map((report, i) => (
             <motion.div
               key={report.id}
               variants={item}
@@ -168,7 +168,7 @@ export default function Landing({ onSelect }) {
                 borderRight: i < 4 ? "1px solid rgba(255,208,0,0.12)" : "none",
               }}
             >
-              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={(i + 5) % 2 === 0} />
+              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={i % 2 === 0} />
             </motion.div>
           ))}
         </motion.div>
@@ -204,7 +204,7 @@ export default function Landing({ onSelect }) {
             fontFamily: "'DM Mono', monospace",
           }}
         >
-          10 Verticals &nbsp;·&nbsp; 501 Use Cases &nbsp;·&nbsp; 3 AI Paradigms
+          11 Verticals &nbsp;·&nbsp; 546 Use Cases &nbsp;·&nbsp; 3 AI Paradigms
         </span>
       </motion.div>
     </motion.div>

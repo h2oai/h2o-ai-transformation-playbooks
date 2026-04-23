@@ -1,5 +1,20 @@
 export const reports = [
   {
+    id: "cfo",
+    title: "AI for Finance (CFO)",
+    description:
+      "End-to-end AI transformation across the CFO office — financial planning, accounting, treasury, tax, audit, and regulatory compliance.",
+    stats: [
+      { value: "45", label: "Use Cases" },
+      { value: "11", label: "Domains" },
+    ],
+    icon: "cfo",
+    accent: "#FFD000",
+    accentRgb: "255, 208, 0",
+    htmlFile: "/reports/AI_for_CFO.html",
+    pdfFile: "/reports/AI_for_CFO_Report_A4.pdf",
+  },
+  {
     id: "retail-banking",
     title: "Retail Banking",
     description:
