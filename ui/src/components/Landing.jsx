@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { reports } from "../data/reports";
 import CardSpotlight from "./CardSpotlight";
 import GridBackground from "./GridBackground";
 
@@ -19,7 +18,29 @@ const item = {
   },
 };
 
-export default function Landing({ onSelect }) {
+export default function Landing({ category, onSelect, onBack }) {
+  const reports = category.reports;
+  const topRow = reports.length <= 6 ? reports : reports.slice(0, 6);
+  const bottomRow = reports.length > 6 ? reports.slice(6) : [];
+  const totalUseCases = reports.reduce(
+    (s, r) => s + parseInt(r.stats[0]?.value || "0", 10),
+    0
+  );
+
+  const topColClass =
+    topRow.length >= 6
+      ? "xl:grid-cols-6"
+      : topRow.length >= 4
+        ? "xl:grid-cols-4"
+        : "xl:grid-cols-3";
+
+  const bottomColClass =
+    bottomRow.length === 5
+      ? "xl:grid-cols-5"
+      : bottomRow.length === 4
+        ? "xl:grid-cols-4"
+        : "xl:grid-cols-3";
+
   return (
     <motion.div
       className="w-full min-h-screen flex flex-col relative"
@@ -31,18 +52,18 @@ export default function Landing({ onSelect }) {
     >
       <GridBackground />
 
-      {/* Header bar — matches cover-header */}
+      {/* Header bar */}
       <motion.div
         className="relative z-10 flex justify-between items-center shrink-0"
         style={{
           padding: "32px 72px",
-          borderBottom: "1px solid rgba(255,208,0,0.22)",
+          borderBottom: `1px solid rgba(${category.accentRgb},0.22)`,
         }}
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600.28 600.28" width="34" height="34" style={{ borderRadius: "5px" }}>
             <defs><style>{`.cls-1{fill:#54585a;stroke-width:0}.cls-2{fill:#161616;stroke-width:0}.cls-3{fill:#ffe600;stroke-width:0}`}</style></defs>
             <rect className="cls-3" width="600.28" height="600.28" rx="23.24" ry="23.24"/>
@@ -53,6 +74,45 @@ export default function Landing({ onSelect }) {
             <path className="cls-1" d="m481.4 298.15v40.69h-19.35v-8.88c-3.84 6.49-11.27 9.94-21.74 9.94-16.7 0-26.64-9.28-26.64-21.6s8.88-21.34 30.62-21.34h16.43c0-8.88-5.3-14.05-16.43-14.05-7.55 0-15.37 2.52-20.54 6.63l-7.42-14.45c7.82-5.57 19.35-8.61 30.75-8.61 21.74 0 34.33 10.07 34.33 31.68Zm-20.68 18.16v-7.29h-14.18c-9.67 0-12.72 3.58-12.72 8.35 0 5.17 4.37 8.61 11.66 8.61 6.89 0 12.86-3.18 15.24-9.67Z"/>
             <path className="cls-1" d="m497.56 246.06c0-6.49 5.17-11.53 12.86-11.53s12.86 4.77 12.86 11.13c0 6.89-5.17 11.93-12.86 11.93s-12.86-5.04-12.86-11.53Zm2.52 21.47h20.68v71.31h-20.68v-71.31Z"/>
           </svg>
+          {onBack && (
+            <>
+              <div style={{ width: "1px", height: "20px", background: `rgba(${category.accentRgb},0.2)` }} />
+              <button
+                onClick={onBack}
+                className="flex items-center gap-2 group cursor-pointer"
+                style={{
+                  fontSize: "10px",
+                  fontWeight: 500,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.3)",
+                  background: "none",
+                  border: "none",
+                  fontFamily: "'Inter', sans-serif",
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = category.accent)}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.3)")}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="group-hover:-translate-x-0.5 transition-transform"
+                >
+                  <path
+                    d="M10 12L6 8l4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                All Playbooks
+              </button>
+            </>
+          )}
         </div>
         <span
           style={{
@@ -68,28 +128,28 @@ export default function Landing({ onSelect }) {
 
       {/* Main content area */}
       <div className="relative z-10 flex-1 flex flex-col justify-center" style={{ padding: "40px 72px" }}>
-        {/* Eyebrow — matches cover-eyebrow */}
+        {/* Eyebrow */}
         <motion.div
           className="flex items-center gap-[14px] mb-8"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <div style={{ width: "36px", height: "1px", background: "#FFD000" }} />
+          <div style={{ width: "36px", height: "1px", background: category.accent }} />
           <span
             style={{
               fontSize: "10px",
               fontWeight: 500,
               letterSpacing: "0.28em",
               textTransform: "uppercase",
-              color: "#FFD000",
+              color: category.accent,
             }}
           >
-            Artificial Intelligence for Banking
+            {category.subtitle}
           </span>
         </motion.div>
 
-        {/* Title — matches cover-h1 */}
+        {/* Title */}
         <motion.h1
           style={{
             fontFamily: "'Syne', sans-serif",
@@ -106,10 +166,12 @@ export default function Landing({ onSelect }) {
         >
           AI Transformation
           <br />
-          <span style={{ fontStyle: "italic", color: "#FFE040" }}>For Banking</span>
+          <span style={{ fontStyle: "italic", color: category.accent }}>
+            For {category.title}
+          </span>
         </motion.h1>
 
-        {/* Subtitle — matches cover-sub */}
+        {/* Subtitle */}
         <motion.p
           style={{
             fontSize: "15px",
@@ -123,63 +185,79 @@ export default function Landing({ onSelect }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
         >
-          Comprehensive AI, Generative AI, and Agentic AI opportunity landscapes
-          across banking verticals. Select a domain to explore the full report.
+          {category.description}{" "}
+          Select a department to explore the full report.
         </motion.p>
 
-        {/* Cards Grid */}
+        {/* Top row cards */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-0"
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${topColClass} gap-0`}
           style={{
-            borderTop: "1px solid rgba(255,208,0,0.22)",
-            borderBottom: "1px solid rgba(255,208,0,0.22)",
+            borderTop: `1px solid rgba(${category.accentRgb},0.22)`,
+            borderBottom: `1px solid rgba(${category.accentRgb},0.22)`,
           }}
           variants={container}
           initial="hidden"
           animate="show"
         >
-          {reports.slice(0, 6).map((report, i) => (
+          {topRow.map((report, i) => (
             <motion.div
               key={report.id}
               variants={item}
               style={{
-                borderRight: i < 5 ? "1px solid rgba(255,208,0,0.12)" : "none",
+                borderRight:
+                  i < topRow.length - 1
+                    ? `1px solid rgba(${category.accentRgb},0.12)`
+                    : "none",
               }}
             >
-              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={i % 2 === 0} />
+              <CardSpotlight
+                report={report}
+                onClick={() => onSelect(report)}
+                alwaysActive={i % 2 === 0}
+                accentRgb={category.accentRgb}
+              />
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-0"
-          style={{
-            background: "rgba(255,255,255,0.02)",
-          }}
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
-          {reports.slice(6, 11).map((report, i) => (
-            <motion.div
-              key={report.id}
-              variants={item}
-              style={{
-                borderRight: i < 4 ? "1px solid rgba(255,208,0,0.12)" : "none",
-              }}
-            >
-              <CardSpotlight report={report} onClick={() => onSelect(report)} alwaysActive={i % 2 === 0} />
-            </motion.div>
-          ))}
-        </motion.div>
+        {bottomRow.length > 0 && (
+          <motion.div
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ${bottomColClass} gap-0`}
+            style={{ background: "rgba(255,255,255,0.02)" }}
+            variants={container}
+            initial="hidden"
+            animate="show"
+          >
+            {bottomRow.map((report, i) => (
+              <motion.div
+                key={report.id}
+                variants={item}
+                style={{
+                  borderRight:
+                    i < bottomRow.length - 1
+                      ? `1px solid rgba(${category.accentRgb},0.12)`
+                      : "none",
+                }}
+              >
+                <CardSpotlight
+                  report={report}
+                  onClick={() => onSelect(report)}
+                  alwaysActive={i % 2 === 0}
+                  accentRgb={category.accentRgb}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
       </div>
 
-      {/* Footer — matches cover-footer */}
+      {/* Footer */}
       <motion.div
         className="relative z-10 flex justify-between items-center shrink-0"
         style={{
           padding: "20px 72px",
-          borderTop: "1px solid rgba(255,208,0,0.14)",
+          borderTop: `1px solid rgba(${category.accentRgb},0.14)`,
         }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -193,7 +271,7 @@ export default function Landing({ onSelect }) {
             textTransform: "uppercase",
           }}
         >
-          Confidential &nbsp;·&nbsp; Banking AI Intelligence Platform
+          Confidential &nbsp;&middot;&nbsp; {category.title} AI Intelligence Platform
         </span>
         <span
           style={{
@@ -204,7 +282,7 @@ export default function Landing({ onSelect }) {
             fontFamily: "'DM Mono', monospace",
           }}
         >
-          11 Verticals &nbsp;·&nbsp; 546 Use Cases &nbsp;·&nbsp; 3 AI Paradigms
+          {reports.length} Departments &nbsp;&middot;&nbsp; {totalUseCases} Use Cases &nbsp;&middot;&nbsp; 3 AI Paradigms
         </span>
       </motion.div>
     </motion.div>

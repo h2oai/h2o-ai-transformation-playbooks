@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import CardIcon from "./CardIcon";
 
-export default function CardSpotlight({ report, onClick, alwaysActive }) {
+export default function CardSpotlight({ report, onClick, alwaysActive, accentRgb = "255, 208, 0" }) {
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
 
@@ -19,9 +19,9 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
   }
 
   const bg = hovered
-    ? "rgba(255,208,0,0.07)"
+    ? `rgba(${accentRgb},0.07)`
     : alwaysActive
-      ? "rgba(255,208,0,0.03)"
+      ? `rgba(${accentRgb},0.03)`
       : "transparent";
 
   return (
@@ -47,7 +47,7 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
           opacity: hovered ? 1 : 0,
           transition: "opacity 0.5s",
           background: hovered
-            ? `radial-gradient(300px circle at ${springX.get()}px ${springY.get()}px, rgba(255,208,0,0.10), transparent 60%)`
+            ? `radial-gradient(300px circle at ${springX.get()}px ${springY.get()}px, rgba(${accentRgb},0.10), transparent 60%)`
             : "none",
         }}
       />
@@ -59,8 +59,8 @@ export default function CardSpotlight({ report, onClick, alwaysActive }) {
           <div
             className="w-[34px] h-[34px] rounded-[5px] flex items-center justify-center shrink-0"
             style={{
-              border: "1px solid rgba(255,208,0,0.25)",
-              background: "rgba(255,208,0,0.05)",
+              border: `1px solid rgba(${accentRgb},0.25)`,
+              background: `rgba(${accentRgb},0.05)`,
             }}
           >
             <CardIcon name={report.icon} color="#FFD000" />

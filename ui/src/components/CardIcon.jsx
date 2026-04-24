@@ -11,6 +11,7 @@ export default function CardIcon({ name, color }) {
   };
 
   switch (name) {
+    // Banking
     case "cfo":
       return (
         <svg {...props}>
@@ -87,7 +88,73 @@ export default function CardIcon({ name, color }) {
           <path d="M9 20v-4h6v4M9 12h.01M15 12h.01" />
         </svg>
       );
+    // Federal Government
+    case "citizen":
+      return (
+        <svg {...props}>
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+      );
+    case "defense":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M12 8v8M8 12h8" />
+        </svg>
+      );
+    case "publicsafety":
+      return (
+        <svg {...props}>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <circle cx="12" cy="10" r="3" />
+          <path d="M12 13v3" />
+        </svg>
+      );
+    // Federal Finance
+    case "budget":
+      return (
+        <svg {...props}>
+          <rect x="2" y="3" width="20" height="18" rx="2" />
+          <path d="M2 9h20M2 15h20M8 3v18M14 3v18" />
+        </svg>
+      );
+    case "accounting":
+      return (
+        <svg {...props}>
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <path d="M8 6h8M8 10h8M8 14h4" />
+        </svg>
+      );
+    // Healthcare
+    case "clinical":
+      return (
+        <svg {...props}>
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      );
+    case "imaging":
+      return (
+        <svg {...props}>
+          <rect x="2" y="2" width="20" height="20" rx="2" />
+          <circle cx="12" cy="12" r="5" />
+          <path d="M2 12h4M18 12h4M12 2v4M12 18v4" />
+        </svg>
+      );
+    case "pharma":
+      return (
+        <svg {...props}>
+          <path d="M10 2v7.527a2 2 0 01-.211.896L4.72 20.55a1.5 1.5 0 001.342 2.171h11.876a1.5 1.5 0 001.342-2.17l-5.07-10.128A2 2 0 0114 9.527V2" />
+          <path d="M8.5 2h7M7 16.5h10" />
+        </svg>
+      );
     default:
-      return null;
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8v4M12 16h.01" />
+        </svg>
+      );
   }
 }
