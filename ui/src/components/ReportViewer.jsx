@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 export default function ReportViewer({ report, onBack }) {
   return (
     <motion.div
@@ -75,7 +77,7 @@ export default function ReportViewer({ report, onBack }) {
 
         {report.pdfFile && (
           <a
-            href={report.pdfFile}
+            href={base + report.pdfFile}
             download
             className="flex items-center gap-2"
             style={{
@@ -114,7 +116,7 @@ export default function ReportViewer({ report, onBack }) {
       </div>
 
       <iframe
-        src={report.htmlFile}
+        src={base + report.htmlFile}
         title={report.title}
         className="flex-1 w-full border-0 bg-white"
       />
